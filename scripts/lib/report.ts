@@ -16,10 +16,10 @@ export function fail(message: string) {
   process.exitCode = 1;
 }
 
-/** Adds Markdown to the run's summary page. */
+/** Goes into the log, and as Markdown onto the run's summary page. */
 export function summarise(markdown: string) {
+  console.log(markdown);
   if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${markdown}\n\n`);
-  else console.log(markdown);
 }
 
 /** Hands a value to later steps and jobs. */

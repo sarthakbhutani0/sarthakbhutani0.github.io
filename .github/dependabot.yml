@@ -10,8 +10,13 @@ updates:
       small-updates:
         update-types: [minor, patch]
     ignore:
-      # eslint-config-next doesn't support ESLint 10 yet.
+      # eslint-config-next doesn't support ESLint 10 or TypeScript 7 yet.
       - dependency-name: eslint
+        update-types: ["version-update:semver-major"]
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
+      # Describes the Node in .nvmrc, so it changes together with that.
+      - dependency-name: "@types/node"
         update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: /
