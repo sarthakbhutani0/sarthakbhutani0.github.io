@@ -48,10 +48,10 @@ function Stage({ slot, backdrop, subject, onLive, cheerRef, still }: Props & { s
       if (verdict === "photo" || (verdict !== "live" && !hasGraphicsCard())) return;
       try {
         const [{ ClusterScene: Scene }, fonts] = await Promise.all([import("./scene"), lettering()]);
-        if (gone) return;
+        if (gone || !canvas.current || !backdrop.current) return;
         const { cluster: now } = latest.current;
-        made = new Scene(canvas.current!, () => latest.current.slot(), {
-          boxes: now.boxes, pods: now.pods, look: latest.current.night ? "night" : "day", backdrop: colourBehind(backdrop.current!), still, fonts,
+        made = new Scene(canvas.current, () => latest.current.slot(), {
+          boxes: now.boxes, pods: now.pods, look: latest.current.night ? "night" : "day", backdrop: colourBehind(backdrop.current), still, fonts,
           patient: verdict === "live",
           onPoint: (thing) => setPointed(thing && { ...thing, width: canvas.current!.clientWidth }),
           onPick: (kind, id) => {
@@ -96,7 +96,9 @@ function Stage({ slot, backdrop, subject, onLive, cheerRef, still }: Props & { s
     // The colour behind changes with every server that's unplugged and with every job, and takes half a second to do so.
     const until = performance.now() + 700;
     let frame = requestAnimationFrame(function follow(now) {
-      scene.setBackdrop(colourBehind(backdrop.current!));
+      // Somebody who goes to another page takes it along before this has been told to stop.
+      if (!backdrop.current) return;
+      scene.setBackdrop(colourBehind(backdrop.current));
       if (now < until) frame = requestAnimationFrame(follow);
     });
     return () => cancelAnimationFrame(frame);

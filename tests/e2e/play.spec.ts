@@ -69,45 +69,51 @@ test("unplugging a server changes the whole site until it's plugged back in @pho
   }
 });
 
-test("the rack comes to life, reacts, and is gone on the next page @phone", async ({ page, isMobile }) => {
-  // These machines have no graphics card. They can draw the rack when they're told to, but
-  // need up to a second for every picture, and the page can't do anything else meanwhile.
-  test.setTimeout(150_000);
-  const slowly = expect.configure({ timeout: 40_000 });
-  await page.addInitScript(() => sessionStorage.setItem("cluster", "live"));
-  await visit(page, "/");
-  const rack = page.locator("canvas[data-live]");
-  await slowly(rack).toBeVisible();
-  // The photo it takes the place of has shadows, so they'd be missed. Without them this is about 0.002.
-  await slowly.poll(async () => (await measure(rack)).shadow).toBeGreaterThan(0.006);
-  const { red } = await measure(rack);
+test.describe("in 3D", () => {
+  // A quarter of the dots is a quarter of the work, and everything is still in the same place.
+  test.use({ deviceScaleFactor: ({ isMobile }, run) => run(isMobile ? 1 : 0.5) });
 
-  // The servers themselves can be pressed, so nothing invisible may lie on top of them.
-  const title = page.getByRole("heading", { level: 1 });
-  const press = async ([x, y]: [number, number], words: string) => {
-    await page.mouse.move(x, y);
-    await slowly(page.locator("canvas + p")).toContainText(words);
-    await page.mouse.down();
-    await page.mouse.up();
-  };
-  await press(isMobile ? [48, 556] : [760, 355], "Press to unplug it");
-  await slowly(title).toHaveText(seed.settings.home.unplugged_title);
-  await slowly(rack).toBeVisible();
-  if (!isMobile) {
-    await press(red, "Press to switch everything off");
-    await slowly(title).toHaveText(seed.settings.home.down_title);
-    await press(red, "Press to switch everything back on");
-    await slowly(title).toHaveText(seed.settings.home.title);
+  test("the rack comes to life, reacts, and is gone on the next page @phone", async ({ page, isMobile }) => {
+    // These machines have no graphics card. They can draw the rack when they're told to, but need
+    // up to a few seconds for every picture, and the page can't do anything else meanwhile.
+    test.setTimeout(240_000);
+    page.setDefaultTimeout(60_000);
+    const slowly = expect.configure({ timeout: 60_000 });
+    await page.addInitScript(() => sessionStorage.setItem("cluster", "live"));
+    await visit(page, "/");
+    const rack = page.locator("canvas[data-live]");
+    await slowly(rack).toBeVisible();
+    // The photo it takes the place of has shadows, so they'd be missed. Without them this is about 0.002.
+    await slowly.poll(async () => (await measure(rack)).shadow).toBeGreaterThan(0.006);
+    const { red } = await measure(rack);
 
-    // The words are on the left, at the top and next to every job. Nothing may stand behind them.
-    expect((await measure(rack)).left).toBe(0);
-    await page.getByRole("banner").getByRole("link", { name: "Work" }).click();
-    await page.waitForTimeout(4_000);
-    expect((await measure(rack)).left).toBe(0);
-  }
-  await page.getByRole("contentinfo").getByRole("link", { name: "Blog" }).click();
-  await slowly(page).toHaveURL(/\/blog\/$/);
-  await slowly(rack).toHaveCount(0);
+    // The servers themselves can be pressed, so nothing invisible may lie on top of them.
+    const title = page.getByRole("heading", { level: 1 });
+    const press = async ([x, y]: [number, number], words: string) => {
+      await page.mouse.move(x, y);
+      await slowly(page.locator("canvas + p")).toContainText(words);
+      await page.mouse.down();
+      await page.mouse.up();
+    };
+    await press(isMobile ? [48, 556] : [760, 355], "Press to unplug it");
+    await slowly(title).toHaveText(seed.settings.home.unplugged_title);
+    await slowly(rack).toBeVisible();
+    if (!isMobile) {
+      await press(red, "Press to switch everything off");
+      await slowly(title).toHaveText(seed.settings.home.down_title);
+      await press(red, "Press to switch everything back on");
+      await slowly(title).toHaveText(seed.settings.home.title);
+
+      // The words are on the left, at the top and next to every job. Nothing may stand behind them.
+      expect((await measure(rack)).left).toBe(0);
+      await page.getByRole("banner").getByRole("link", { name: "Work" }).click();
+      await page.waitForTimeout(4_000);
+      expect((await measure(rack)).left).toBe(0);
+    }
+    await page.getByRole("contentinfo").getByRole("link", { name: "Blog" }).click();
+    await slowly(page).toHaveURL(/\/blog\/$/);
+    await slowly(rack).toHaveCount(0);
+  });
 });
 
 test("without a graphics card the photo stays, the switches work, and the 3D code isn't downloaded @phone", async ({ page }) => {

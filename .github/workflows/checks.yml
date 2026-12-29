@@ -36,7 +36,8 @@ jobs:
   site:
     name: Database and browser tests
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    # Usually 10 to 15. Drawing in 3D without a graphics card takes some of these machines a lot longer.
+    timeout-minutes: 40
     env:
       # Supabase's own action uses this copy of its images on GitHub's machines.
       SUPABASE_INTERNAL_IMAGE_REGISTRY: ghcr.io
