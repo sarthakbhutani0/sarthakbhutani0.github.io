@@ -15,7 +15,8 @@ import { readSitemap } from "./lib/sitemap.ts";
 
 const site = (process.env.SITE_URL ?? "").replace(/\/+$/, "");
 const wanted = process.env.BUILT_AT ?? "";
-const patience = Number(process.env.WAIT_SECONDS || 300) * 1000;
+/** GitHub says a new version can take ten minutes to appear. */
+const patience = Number(process.env.WAIT_SECONDS || 600) * 1000;
 if (!URL.canParse(site)) throw new Error("SITE_URL is missing");
 
 /** A different address every time, because GitHub's servers may keep a copy for ten minutes. */
