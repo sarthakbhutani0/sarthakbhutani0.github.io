@@ -1,0 +1,191 @@
+# Takes a commit on main, or new content, all the way to the live site.
+#
+#   Settings ─── Checks ─── Database ─── Build ─── Deploy ─── Verify and monitor
+#
+# If any stage fails, the later ones don't run and the live site stays as it was. Checks are
+# only skipped when exactly this code is online already, as it is when just the content is new.
+# The admin starts this file by name, so rename it there too.
+#
+# The jobs that get a secret run in the github-pages environment. GitHub hands out what's stored
+# there to runs on main only. A secret of the whole repository could be read from any branch.
+#
+# In all the workflows: actions are pinned to an exact commit, because a version number can be
+# moved to other code later. Each job gets the few permissions it needs. Packages can't run
+# code of their own while they're being installed.
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+# One deploy at a time. A running one always finishes.
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  settings:
+    name: Settings
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pages: read
+      actions: read
+    environment: github-pages
+    outputs:
+      site_url: ${{ steps.check.outputs.site_url }}
+      base_path: ${{ steps.check.outputs.base_path }}
+      database: ${{ steps.check.outputs.database }}
+      previous_build: ${{ steps.check.outputs.previous_build }}
+      tested: ${{ steps.check.outputs.tested }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - id: check
+        name: Look for missing or mixed-up settings
+        run: node scripts/check-settings.ts
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          NEXT_PUBLIC_SUPABASE_URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
+          NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY }}
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          ADMIN_EMAIL: ${{ secrets.ADMIN_EMAIL }}
+
+  checks:
+    name: Checks
+    needs: settings
+    if: needs.settings.outputs.tested != 'true'
+    uses: ./.github/workflows/checks.yml
+
+  # Each stage names the results it accepts. A stage that ran out of time counts as neither
+  # failed nor skipped, so "not failed" would let it through.
+  database:
+    name: Database
+    needs: [settings, checks]
+    if: >-
+      !cancelled() && needs.settings.result == 'success' &&
+      needs.settings.outputs.database == 'true' &&
+      contains('success skipped', needs.checks.result)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: github-pages
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Apply new migrations
+        run: |
+          cat supabase/certificates.pem /etc/ssl/certs/ca-certificates.crt > "$PGSSLROOTCERT"
+          npx supabase db push --remote="$SUPABASE_DB_URL" --yes
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          SUPABASE_TELEMETRY_DISABLED: 1
+          # Without these two it would send the password to any server that answers, encrypted or not.
+          PGSSLMODE: verify-full
+          PGSSLROOTCERT: ${{ runner.temp }}/trusted.pem
+      - name: Fill an empty database and set the owner
+        run: node scripts/db-setup.ts
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          ADMIN_EMAIL: ${{ secrets.ADMIN_EMAIL }}
+
+  build:
+    name: Build
+    needs: [settings, checks, database]
+    if: >-
+      !cancelled() && needs.settings.result == 'success' &&
+      contains('success skipped', needs.checks.result) &&
+      contains('success skipped', needs.database.result)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      built_at: ${{ steps.release.outputs.built_at }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run build
+        env:
+          NEXT_PUBLIC_SITE_URL: ${{ needs.settings.outputs.site_url }}
+          NEXT_PUBLIC_BASE_PATH: ${{ needs.settings.outputs.base_path }}
+          NEXT_PUBLIC_SUPABASE_URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
+          NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY }}
+      - id: release
+        name: Note which build this is
+        run: echo "built_at=$(jq --raw-output .built_at src/generated/release.json)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: out
+
+  deploy:
+    name: Deploy
+    needs: build
+    if: ${{ !cancelled() && needs.build.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+  verify:
+    name: Verify and monitor
+    needs: [settings, build, deploy]
+    if: ${{ !cancelled() && needs.deploy.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ needs.settings.outputs.site_url }}
+    env:
+      SITE_URL: ${{ needs.settings.outputs.site_url }}
+      NEXT_PUBLIC_SUPABASE_URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
+      NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Check the live site
+        run: node scripts/check-live.ts
+        env:
+          BUILT_AT: ${{ needs.build.outputs.built_at }}
+      - name: Tell search engines what's new
+        run: node scripts/announce.ts
+        env:
+          PREVIOUS_BUILD: ${{ needs.settings.outputs.previous_build }}
+      - name: Keep the UptimeRobot monitors in step
+        if: ${{ !cancelled() }}
+        run: node scripts/monitors.ts
+        env:
+          UPTIMEROBOT_API_KEY: ${{ secrets.UPTIMEROBOT_API_KEY }}

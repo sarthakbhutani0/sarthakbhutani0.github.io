@@ -1,0 +1,44 @@
+.workshop { padding-block: 64px 88px; }
+.columns { display: grid; grid-template-columns: minmax(0, 520px) minmax(0, 1fr); gap: 48px 88px; align-items: center; }
+.form { display: grid; gap: 24px; justify-items: start; }
+.form > :global(.field) { width: 100%; }
+.form legend { margin-bottom: 12px; font-size: 15px; font-weight: 600; }
+
+.colours { display: flex; flex-wrap: wrap; gap: 14px; }
+.colours label { position: relative; cursor: pointer; }
+.colours input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.colours input + span { display: block; width: 38px; height: 38px; border-radius: 9px; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.22); transition: scale 0.16s; }
+.colours label:hover input + span { scale: 1.08; }
+.colours input:checked + span { outline: 2px solid #ffffff; outline-offset: 3px; }
+.colours input:focus-visible + span { outline: 2px solid #ffffff; outline-offset: 6px; }
+
+.preview { display: grid; justify-items: center; gap: 22px; }
+.says { position: relative; max-width: 20em; padding: 11px 17px 12px; border-radius: 9px; background: #ffffff; color: #10151f; font-size: 16.5px; font-weight: 500; line-height: 1.4; text-align: center; overflow-wrap: anywhere; }
+.says::after { content: ""; position: absolute; bottom: -5px; left: calc(50% - 7px); width: 14px; height: 14px; border-radius: 2px; background: inherit; rotate: 45deg; }
+.says[data-quiet] { color: #5b6478; }
+/* The Guests server from the rack, flat. */
+.server { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 20px; width: min(100%, 560px); padding: 14px 14px 14px 22px; border-radius: 14px; background: #2a3344; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12), 0 24px 48px -24px rgb(0 0 0 / 0.7); }
+.server p { display: flex; align-items: center; gap: 10px; color: #ffffff; font: 700 17px/1.2 var(--display); }
+.server p i { width: 8px; height: 8px; border-radius: 50%; background: var(--on); }
+.model { width: 100%; }
+
+.done h2 { font-size: 30px; letter-spacing: -0.028em; }
+.done p { max-width: 30em; margin-top: 12px; color: var(--muted); }
+.done .buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; color: var(--ink); }
+
+.wall { padding-block: 72px 112px; }
+.wall h2 + p { margin-top: 12px; color: var(--muted); }
+.wall ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 32px 28px; margin-top: 36px; }
+.guest { width: 100%; font-size: 17px; }
+.wall li p { margin-top: 12px; color: var(--muted); font-size: 16px; line-height: 1.5; overflow-wrap: anywhere; }
+
+@media (max-width: 980px) {
+  .columns { grid-template-columns: minmax(0, 1fr); }
+  .preview { order: -1; }
+}
+@media (max-width: 860px) {
+  .workshop { padding-block: 32px 52px; }
+  .server { gap: 14px; padding: 11px 11px 11px 15px; }
+  .server p { font-size: 15px; }
+  .wall { padding-block: 48px 72px; }
+}

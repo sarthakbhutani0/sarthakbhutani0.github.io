@@ -1,0 +1,22 @@
+# One pull request a month with the updates that should be safe, and one for each that might
+# not be. The checks run on all of them.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      small-updates:
+        update-types: [minor, patch]
+    ignore:
+      # eslint-config-next doesn't support ESLint 10 yet.
+      - dependency-name: eslint
+        update-types: ["version-update:semver-major"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]

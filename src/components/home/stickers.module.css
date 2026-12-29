@@ -1,0 +1,16 @@
+/* The back of a dark laptop, with more stickers than it should have. */
+.lid { position: relative; aspect-ratio: 4 / calc(var(--rows) * 0.93); border-radius: 18px; background: linear-gradient(115deg, #2b364b, #1a2336 55%, #243049); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12), inset 0 -6px 0 rgb(0 0 0 / 0.35); }
+
+.sticker { position: absolute; display: grid; place-items: center; width: 24%; aspect-ratio: 1; rotate: var(--turn); cursor: grab; user-select: none; -webkit-user-select: none; transition: scale 0.18s cubic-bezier(0.3, 1.5, 0.5, 1); }
+.sticker:hover { scale: 1.06; }
+.sticker:active { scale: 1.1; }
+.sticker[data-held] { cursor: grabbing; }
+
+.cut { width: 100%; filter: drop-shadow(0 2px 1px rgb(0 0 0 / 0.4)); }
+.sticker[data-held] .cut { filter: drop-shadow(0 14px 12px rgb(0 0 0 / 0.55)); }
+.edge { fill: #ffffff; stroke: #ffffff; stroke-width: 15; stroke-linejoin: round; }
+.cut text { font-family: var(--display); font-weight: 800; letter-spacing: -0.03em; }
+/* Not stuck on yet: still on its backing paper, with the line to cut along. */
+.cut[data-standing="studying"] .face { stroke: #7f899d; stroke-width: 3; stroke-dasharray: 9 8; stroke-linejoin: round; }
+
+.tape { padding: 7px 9px; background: var(--tape); color: var(--tape-ink); font: 400 clamp(12px, 1.15vw, 16px)/1.15 var(--marker); text-align: center; clip-path: polygon(0 4%, 3% 0, 100% 2%, 98% 48%, 100% 97%, 4% 100%, 1% 55%); }

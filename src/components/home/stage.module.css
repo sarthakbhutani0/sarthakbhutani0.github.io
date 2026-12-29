@@ -1,0 +1,124 @@
+/* Clipping doesn't make a scroll box, so the sticky view still works. */
+.stage { --side: max(var(--gutter), calc((100% - var(--measure)) / 2)); --half: calc(var(--side) + (100% - 2 * var(--side)) * 0.46); position: relative; overflow-x: clip; }
+
+/* The canvas stays put behind the text for as long as the stage is on screen. */
+.track { position: absolute; z-index: 0; inset: 0; }
+.view { position: sticky; top: var(--header); height: calc(100svh - var(--header)); overflow: clip; }
+
+/*
+ * While a job is being read it has a hint of that job's colour. Only the hint fades from one to the
+ * next. The rest changes together with the text on it when the lights go out, or nobody could read
+ * that text halfway through. A colour the browser knows to be one can fade by itself.
+ */
+@property --job { syntax: "<color>"; inherits: false; initial-value: #fff; }
+.backdrop { --job: var(--stage); position: absolute; inset: 0 0 0 var(--half); background: color-mix(in oklab, var(--stage), var(--job) 9%); }
+@media (prefers-reduced-motion: no-preference) {
+  .backdrop { transition: --job 0.5s; }
+}
+
+/* The canvas is behind all of this, so clicks go through, except on words and buttons. */
+.hero { position: relative; z-index: 1; height: calc(100svh - var(--header)); min-height: 600px; pointer-events: none; }
+.front { display: grid; grid-template: 1fr auto auto 1fr / minmax(0, 5fr) minmax(0, 7fr); gap: 0 40px; height: 100%; }
+.first { display: contents; }
+.words { grid-area: 2 / 1; pointer-events: auto; }
+.role { color: var(--muted); font-size: 16px; line-height: 1.45; }
+.role b { display: block; color: var(--ink); }
+.words h1 { max-width: 9em; margin-top: 18px; font-size: clamp(44px, min(5.3vw, 8.6vh), 76px); line-height: 1; letter-spacing: -0.032em; }
+.intro { max-width: 30em; margin-top: 18px; color: var(--muted); font-size: clamp(16.5px, 1.3vw, 18.5px); line-height: 1.55; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.facts { grid-area: 3 / 1; max-width: 540px; margin-top: clamp(24px, 4.2vh, 40px); font-size: 14.5px; line-height: 1.45; pointer-events: auto; }
+.facts dl { margin-top: 16px; border-top: 1px solid var(--line); }
+.facts dl > div { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 14px; padding-block: 8px; border-bottom: 1px solid var(--line); }
+.facts dl > div:last-child { border-bottom: 0; }
+.facts dt { color: var(--muted); }
+.facts dd { font-weight: 500; }
+.facts a { text-decoration: none; }
+.facts a:hover { color: var(--accent); text-decoration: underline; }
+.facts dd > a + a { margin-left: 14px; }
+
+/* These only show the camera where to aim. They lie on top of the canvas, so clicks have to go through them. */
+.slot, .slotOne { position: absolute; pointer-events: none; }
+.slot { inset: 4.5% 34px max(18.5%, 150px) calc(var(--half) + 28px); }
+.poster { transition: opacity 0.35s; }
+.stage[data-live] .poster { opacity: 0; }
+.picture { position: absolute; inset: -9%; }
+
+.controls { position: absolute; right: 20px; bottom: 26px; left: calc(var(--half) + 20px); pointer-events: auto; }
+.hint { margin-bottom: 9px; color: var(--muted); font-size: 14.5px; text-align: center; }
+.switches { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; }
+.join { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 5px 12px 5px 9px; border-radius: 8px; color: var(--muted); font-size: 14.5px; font-weight: 500; text-decoration: none; }
+.join:hover { color: var(--ink); text-decoration: underline; }
+@media (min-width: 861px) {
+  @supports (animation-timeline: scroll()) {
+    /* On its way up the page the row would pass in front of the rack, so it makes room. Not while somebody is using it with a keyboard. */
+    .controls:not(:has(:focus-visible)) { animation: makeRoom linear both; animation-timeline: scroll(root); animation-range: 24px 150px; }
+  }
+}
+@keyframes makeRoom { to { opacity: 0; pointer-events: none; } }
+
+.work { position: relative; z-index: 1; pointer-events: none; }
+.slotOne { inset: 14% 44px 16% calc(var(--half) + 40px); }
+.job { display: flex; align-items: center; min-height: 100svh; padding-block: 72px; }
+.job:last-child { padding-bottom: 120px; }
+/* Never as far as the coloured half. */
+.text { width: calc(46% - clamp(20px, 2.8vw, 44px)); max-width: 580px; }
+.text > * { pointer-events: auto; }
+.title { margin-bottom: 64px; }
+.title p { margin-top: 14px; }
+
+.text h3 { overflow-wrap: anywhere; font-size: clamp(27px, 2.5vw, 34px); letter-spacing: -0.03em; }
+.when { display: flex; flex-wrap: wrap; gap: 0 16px; margin-top: 10px; color: var(--muted); font-size: 16px; }
+.when b { color: var(--ink); }
+.story { margin-top: 22px; font-size: 18.5px; line-height: 1.55; }
+.points { display: grid; gap: 10px; margin-top: 18px; color: var(--muted); font-size: 16.5px; line-height: 1.55; }
+.points li { position: relative; padding-left: 20px; }
+.points li::before { content: ""; position: absolute; top: 0.68em; left: 2px; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+
+.projects { margin-top: 26px; border-bottom: 1px solid var(--line); }
+.projects a { padding-block: 13px 14px; }
+.projects h4 { font-size: 16.5px; letter-spacing: -0.01em; }
+.projects p { font-size: 15px; line-height: 1.45; }
+
+.residents { display: flex; flex-wrap: wrap; gap: 6px; margin-block: 24px 20px; }
+.residents button { min-height: 32px; padding: 3px 11px 4px; border-radius: 6px; background: var(--soft); font-size: 14.5px; font-weight: 500; }
+.residents button:hover { background: var(--wash); color: var(--accent); }
+
+/* Next to the live scene the pictures would be one rack too many. They fade out where the rack goes on. */
+.portrait { width: 100%; margin-top: 18px; }
+.portrait img { mask: linear-gradient(transparent, #000 18%, #000 80%, transparent) intersect, linear-gradient(90deg, #000 84%, transparent); }
+
+@media (min-width: 861px) {
+  /* It stays next to the text for as long as the job is on the screen, right where the live scene would be. */
+  .portrait { position: absolute; top: 0; right: 24px; bottom: 0; left: calc(var(--half) + 24px); width: auto; max-width: 860px; margin: 0 auto; container-type: inline-size; }
+  .portrait img { position: sticky; top: calc(var(--header) + (100svh - var(--header) - 75cqw) / 2); height: 75cqw; }
+  .job { position: relative; }
+  .stage[data-live] .portrait { display: none; }
+}
+
+@media (max-width: 860px) {
+  .view { position: absolute; inset: 0 0 auto; height: max(calc(100svh - var(--header)), 680px); }
+  .view .slot, .view .slotOne { display: none; }
+  /* No room for two columns, so the whole first screen gets the colour. */
+  .backdrop { inset: 0; }
+  .hero { height: auto; min-height: 0; }
+  .front { display: block; height: auto; }
+  .first { display: flex; flex-direction: column; min-height: max(calc(100svh - var(--header)), 680px); }
+  .words { padding-top: 26px; }
+  .role { font-size: 15px; }
+  .words h1 { max-width: none; margin-top: 12px; font-size: clamp(40px, 12.4vw, 68px); }
+  .intro { margin-top: 12px; font-size: 16.5px; line-height: 1.5; }
+  .actions { margin-top: 18px; }
+  .hero .slot { position: relative; inset: auto; flex: 1; min-height: calc((100vw - 24px) / var(--shape)); margin: 10px -8px 12px; }
+  /* The colour goes on to the last switch, also where that's further down than the canvas goes. */
+  .controls { position: static; padding-bottom: 18px; background: var(--stage); box-shadow: 0 0 0 100vmax var(--stage); clip-path: inset(0 -100vmax); }
+  .hint { text-align: left; }
+  .switches { justify-content: flex-start; }
+  .facts { max-width: none; margin-block: 28px 20px; font-size: 15px; }
+  .job { display: block; min-height: 0; padding-block: 44px; }
+  .job + .job { border-top: 1px solid var(--line); }
+  .job:last-child { padding-bottom: 64px; }
+  .text { width: auto; }
+  .title { margin-bottom: 36px; }
+  .portrait { overflow: hidden; border-radius: 14px; background: var(--stage); }
+  .story { font-size: 17.5px; }
+}

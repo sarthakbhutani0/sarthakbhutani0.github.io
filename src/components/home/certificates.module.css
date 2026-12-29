@@ -1,0 +1,19 @@
+.columns { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 40px; align-items: start; }
+.lid { position: sticky; top: calc(var(--header) + 28px); }
+.lists { display: grid; gap: 40px; }
+.lists h3 { padding-bottom: 10px; border-bottom: 1px solid var(--edge); font: 600 15px/1.35 var(--text); letter-spacing: 0; }
+
+.list > li { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr) 92px; gap: 4px 24px; align-items: baseline; padding-block: 14px; border-bottom: 1px solid var(--line); }
+.list b { display: block; font-weight: 600; line-height: 1.4; }
+.list span { color: var(--muted); font-size: 15px; line-height: 1.45; }
+.verify { color: var(--accent); display: inline-flex; align-items: center; justify-self: end; gap: 3px; font-size: 15px; font-weight: 600; text-underline-offset: 0.25em; white-space: nowrap; }
+
+@media (max-width: 1080px) {
+  .columns { grid-template-columns: minmax(0, 1fr); }
+  .lid { position: static; max-width: 520px; }
+}
+@media (max-width: 640px) {
+  .list > li { grid-template-columns: minmax(0, 1fr) auto; }
+  .list > li > .when { grid-row: 2; }
+  .verify { grid-area: 1 / 2; }
+}

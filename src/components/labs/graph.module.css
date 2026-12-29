@@ -1,0 +1,21 @@
+.graph { display: flex; flex-direction: column; height: 100%; font: 400 14.5px/1.5 var(--text); }
+.head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.head b { font-size: 17px; }
+.head span { display: inline-flex; align-items: center; gap: 8px; padding: 3px 11px; border-radius: 99px; background: rgb(229 38 47 / 0.2); color: #ffb1ac; font-weight: 600; }
+.head i { width: 8px; height: 8px; border-radius: 50%; background: #ff5a55; }
+
+.plot { position: relative; flex: 1; min-height: 0; margin-top: 18px; border-bottom: 1px solid var(--room-line); }
+.plot svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.plot :is(path, line) { fill: none; vector-effect: non-scaling-stroke; }
+.plot line { stroke: var(--room-line); stroke-dasharray: 2 6; }
+.plot .calm { stroke: var(--on); stroke-width: 2; stroke-linejoin: round; }
+.plot .trouble { stroke: #ff5a55; stroke-width: 2.5; stroke-linejoin: round; }
+.plot .calmArea { fill: rgb(47 208 116 / 0.12); }
+.plot .troubleArea { fill: rgb(255 90 85 / 0.18); }
+.now { position: absolute; right: -5px; width: 10px; height: 10px; border-radius: 50%; background: #ff5a55; translate: 0 -50%; }
+.times { display: flex; justify-content: space-between; margin-top: 8px; color: var(--room-muted); font: 400 13.5px/1.4 var(--mono); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .now::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: inherit; animation: ping 1.6s ease-out infinite; }
+}
+@keyframes ping { to { transform: scale(4.2); opacity: 0; } }

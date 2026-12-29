@@ -1,0 +1,83 @@
+.lab { --buy: #2bb8a3; --sell: #f08a3c; color-scheme: dark; display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 40px; align-items: start; }
+
+.book { --slot: 22px; display: grid; gap: 4px; }
+.heads, .level { display: grid; grid-template-columns: minmax(0, 1fr) 88px minmax(0, 1fr); gap: 4px; }
+.heads { padding-bottom: 6px; color: var(--room-muted); font-size: 15px; text-align: center; }
+.heads span:first-child { padding-right: 12px; text-align: right; }
+.heads span:last-child { padding-left: 12px; text-align: left; }
+
+.level > b { display: grid; place-items: center; border-radius: 6px; background: #1a2439; font: 600 15.5px/1 var(--mono); }
+/* The best price on either side, where the next trade happens. */
+.level[data-best] > b { background: #ffffff; color: #0d1320; }
+.level > button { position: relative; height: 52px; border: 1px solid transparent; border-radius: 8px; background: #131c2f; overflow: clip; }
+.level > button:hover { border-color: #6f7b93; }
+.level > button:focus-visible { outline-offset: -3px; }
+
+/* Buyers are laid out from the right edge, sellers from the left, so both queues start at the price. */
+.waiting, .ghost { position: absolute; bottom: 6px; width: calc(var(--slot) - 4px); height: calc(9px + min(var(--size), 13) * 2.3px); border-radius: 4px; background: var(--buy); transition: translate 0.32s cubic-bezier(0.3, 1.3, 0.5, 1); }
+.level [data-side="buy"] :is(.waiting, .ghost) { right: 8px; translate: calc(var(--place) * var(--slot) * -1); }
+.level [data-side="sell"] :is(.waiting, .ghost) { left: 8px; background: var(--sell); translate: calc(var(--place) * var(--slot)); }
+.level > button .waiting[data-own] { background: #ffffff; }
+.ghost { opacity: 0; }
+.level > button:is(:hover, :focus-visible) .ghost { background: #ffffff; opacity: 0.45; }
+.total { position: absolute; top: 50%; padding: 3px 8px; border-radius: 5px; background: var(--room-deep); color: #c6d0e2; font: 400 13.5px/1.3 var(--mono); translate: 0 -50%; }
+.level [data-side="buy"] .total { left: 8px; }
+.level [data-side="sell"] .total { right: 8px; }
+
+.desk { display: grid; gap: 16px; }
+.sizes { display: flex; align-items: center; gap: 6px; }
+.sizes legend { float: left; margin-right: 8px; font-weight: 500; }
+.sizes label { position: relative; }
+.sizes input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.sizes span { display: grid; place-items: center; min-width: 52px; height: 42px; border: 1px solid var(--edge); border-radius: 8px; font-weight: 600; }
+.sizes label:hover span { border-color: #8db1ff; }
+.sizes input:checked + span { border-color: #8db1ff; background: #8db1ff; color: #0b0f17; }
+.sizes input:focus-visible + span { outline: 2px solid #ffffff; outline-offset: 3px; }
+
+.now { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.now button { min-height: 52px; border-radius: 8px; color: #0b0f17; font-weight: 700; }
+.now [data-side="buy"] { background: var(--buy); }
+.now [data-side="sell"] { background: var(--sell); }
+.now [data-side="buy"]:hover { background: #56cdbb; }
+.now [data-side="sell"]:hover { background: #f6a566; }
+
+.purse { min-height: 104px; padding: 16px 18px; border: 1px solid var(--room-line); border-radius: 10px; background: #131c2f; font-size: 15.5px; line-height: 1.5; }
+.purse strong { font-weight: 700; }
+.purse li { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.purse p + ul:not(:empty) { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--room-line); }
+.purse li button { display: grid; flex: none; place-items: center; width: 34px; height: 34px; border-radius: 7px; }
+.purse li button:hover { background: #2b364b; }
+
+.deals h2 { font: 500 15px/1.35 var(--text); letter-spacing: 0; }
+.deals ol, .deals p { min-height: 200px; margin-top: 8px; color: var(--room-muted); font: 400 14.5px/25px var(--mono); }
+.deals li { display: grid; grid-template-columns: 74px 34px 1fr; }
+.deals li span:nth-child(2) { text-align: right; }
+.deals li span:nth-child(3) { padding-left: 14px; font: 500 14.5px/25px var(--text); }
+.deals [data-own] { color: #ffffff; font-weight: 700; }
+
+.run { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 44px; border: 1px solid var(--edge); border-radius: 8px; font-size: 15.5px; font-weight: 500; }
+.run:hover { border-color: #8db1ff; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .waiting { transform-origin: bottom; animation: arrive 0.3s cubic-bezier(0.3, 1.6, 0.5, 1); }
+}
+@keyframes arrive { from { transform: scaleY(0.1); } }
+
+@media (max-width: 1020px) {
+  .lab { grid-template-columns: minmax(0, 1fr); }
+  .desk { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .run { align-self: start; }
+}
+@media (max-width: 700px) {
+  .lab { gap: 26px; }
+  .desk { grid-template-columns: minmax(0, 1fr); }
+  .book { --slot: 16px; }
+  .heads, .level { grid-template-columns: minmax(0, 1fr) 66px minmax(0, 1fr); }
+  .heads { font-size: 14px; }
+  .level > b { font-size: 14px; }
+  .level > button { height: 46px; }
+  .total { padding: 2px 6px; font-size: 13px; }
+  .level [data-side="buy"] .total { left: 4px; }
+  .level [data-side="sell"] .total { right: 4px; }
+  .deals ol, .deals p { min-height: 0; }
+}

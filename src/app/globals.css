@@ -1,81 +1,292 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
+/*
+ * White paper, dark ink and one blue. Everything that can be pressed is blue or turns blue. The
+ * six colours of the modules in the rack (src/lib/areas.ts) only turn up as small marks.
+ *
+ * The light in the page comes from the rack. It gets a little dimmer with every server somebody
+ * unplugs, and when the last one goes, the lights go out. Text and what's behind it never fade
+ * from one colour to another: halfway from white to black nobody could read the words.
+ */
 :root {
-  --background: 250 250 250;
-  --foreground: 24 24 27;
-  --card: 255 255 255;
-  --border: 228 228 231;
-  --muted: 244 244 245;
-  --muted-foreground: 113 113 122;
-  --accent: 99 102 241;
-  --accent-soft: 224 231 255;
+  color-scheme: light dark;
+
+  /* From 0, everything runs, to 1. The rack sets it. */
+  --dim: 0;
+
+  /* The machine room: terminals and everything that runs in one. Dark at any hour. */
+  --room-deep: #080d18;
+  --room-line: #2b364b;
+  --room-ink: #f2f5fb;
+  --room-muted: #a6b1c6;
+
+  /* The plastic of a pager, its display, and what's written on tape. */
+  --shell-ink: #10151f;
+  --lcd: #c5d8c1;
+  --lcd-ink: #14201a;
+  --tape: #ebe7da;
+  --tape-ink: #10131a;
+
+  /* Lights. */
+  --on: #2fd074;
+  --busy: #f5a524;
+  --off: #e5262f;
+
+  --header: 68px;
+  --gutter: 48px;
+  --measure: 1296px;
+  --round: 12px;
+
+  --display: var(--font-display), "Helvetica Neue", Arial, sans-serif;
+  --text: var(--font-text), "Helvetica Neue", Arial, sans-serif;
+  --mono: var(--font-mono), ui-monospace, Menlo, Consolas, monospace;
+  --marker: var(--font-marker), "Comic Sans MS", cursive;
 }
 
-.dark {
-  --background: 9 9 11;
-  --foreground: 244 244 245;
-  --card: 24 24 27;
-  --border: 39 39 42;
-  --muted: 24 24 27;
-  --muted-foreground: 161 161 170;
-  --accent: 129 140 248;
-  --accent-soft: 49 46 129;
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+/* Nobody left to keep the lights on. */
+:root[data-health="down"] { color-scheme: dark; }
+
+/* A dark part of the page. Everything inside it wears its night version. */
+.night { background: var(--room); color: var(--room-ink); }
+.night > * { color-scheme: dark; }
+
+/*
+ * light-dark() picks the day or the night version from color-scheme, which follows the system
+ * unless the visitor chooses with the button in the header. What it picks is settled where the
+ * colour is declared, so the dark parts declare them all again.
+ */
+:root, .night > * {
+  --paper: light-dark(color-mix(in oklab, #ffffff, #d9dce4 calc(var(--dim) * 100%)), color-mix(in oklab, #0b0f17, #000000 calc(var(--dim) * 100%)));
+  --soft: light-dark(color-mix(in oklab, #f3f6fb, #cfd4de calc(var(--dim) * 100%)), #131a28);
+  --card: light-dark(color-mix(in oklab, #ffffff, #e2e5ec calc(var(--dim) * 100%)), #182133);
+  --ink: light-dark(#0d1320, #f2f5fb);
+  --muted: light-dark(#4f596d, #a6b1c6);
+  /* Hairlines, and the outlines of things to fill in or press. */
+  --line: light-dark(rgb(13 19 32 / 0.14), rgb(225 233 250 / 0.15));
+  --edge: light-dark(#7f899d, #6f7b93);
+
+  /* The one main colour, what's written on it, and a breath of it to put behind things. */
+  --accent: light-dark(#1d4fd7, #8db1ff);
+  --on-accent: light-dark(#ffffff, #0b0f17);
+  --wash: light-dark(color-mix(in oklab, #e9effc, #d2daea calc(var(--dim) * 100%)), #1b2742);
+
+  /* Behind the rack. */
+  --stage: light-dark(color-mix(in oklab, #e8eef9, #c9d1e1 calc(var(--dim) * 100%)), color-mix(in oklab, #111827, #000000 calc(var(--dim) * 100%)));
+
+  --room: light-dark(#0e1626, #121a2a);
+  --shell: light-dark(#e4e9f2, #d5dce9);
+
+  /* Words that mean the same as a light. */
+  --good: light-dark(#116b37, #5fdc93);
+  --bad: light-dark(#b3141c, #ff9a94);
 }
 
-* {
-  border-color: rgb(var(--border));
-}
+*, *::before, *::after { box-sizing: border-box; }
 
 html {
-  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--header) + 24px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
 }
 
 body {
-  text-rendering: optimizeLegibility;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 17px/1.6 var(--text);
+  -webkit-font-smoothing: antialiased;
 }
 
-::selection {
-  background: rgb(var(--accent) / 0.3);
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote, pre, fieldset { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+fieldset { border: 0; min-width: 0; }
+legend { padding: 0; }
+img, svg, video, canvas { display: block; max-width: 100%; }
+img, video { height: auto; }
+button, input, textarea, select { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; }
+[hidden] { display: none !important; }
+
+h1, h2, h3, h4 { font-family: var(--display); font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; }
+p { text-wrap: pretty; }
+b, strong { font-weight: 650; }
+
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
+a:hover { text-decoration-thickness: 2px; }
+.prose a, .lead a { color: var(--accent); }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+/* Only a script gets there, to put the reader in the right place. The ring is for things that can be pressed. */
+[tabindex="-1"]:focus { outline: none; }
+::selection { background: var(--accent); color: var(--on-accent); }
+
+.wrap {
+  width: 100%;
+  max-width: calc(var(--measure) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
 }
 
-/* Subtle scrollbar */
-::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
-}
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-::-webkit-scrollbar-thumb {
-  background: rgb(var(--muted-foreground) / 0.3);
-  border-radius: 5px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: rgb(var(--muted-foreground) / 0.5);
+/* What a page is called, and what a part of it is called. */
+.title { font-size: clamp(36px, 4.6vw, 60px); line-height: 1.04; letter-spacing: -0.035em; }
+.heading { font-size: clamp(30px, 3.1vw, 42px); line-height: 1.08; letter-spacing: -0.03em; }
+.lead { max-width: 36em; color: var(--muted); font-size: clamp(17px, 1.35vw, 19px); line-height: 1.55; }
+
+/* What it's about on the left, everything there is to say about it on the right. */
+.split { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 20px 40px; }
+
+/* A row that leads somewhere. Under the pointer it gets a breath of blue, which runs past the
+   text on both sides so nothing has to move. */
+.flips { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 24px; padding-block: 18px 20px; border-top: 1px solid var(--line); text-decoration: none; }
+.flips > svg { grid-area: 1 / -2 / span 2; transition: translate 0.2s; }
+.flips :is(h2, h3, h4) { font-size: 20px; line-height: 1.3; letter-spacing: -0.015em; }
+.flips :is(p, small) { grid-column: 1; color: var(--muted); font-size: 16px; line-height: 1.55; }
+@media (hover: hover) {
+  .flips:hover { background: var(--wash); box-shadow: -20px 0 var(--wash), 20px 0 var(--wash); }
+  .flips:hover :is(h2, h3, h4) { color: var(--accent); }
+  .flips:hover > svg { color: var(--accent); translate: 5px 0; }
 }
 
-@layer utilities {
-  .text-gradient {
-    @apply bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent;
-  }
-  .bg-grid {
-    background-image: linear-gradient(rgb(var(--foreground) / 0.04) 1px, transparent 1px),
-      linear-gradient(90deg, rgb(var(--foreground) / 0.04) 1px, transparent 1px);
-    background-size: 56px 56px;
-  }
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
+.skip {
+  position: fixed;
+  z-index: 100;
+  top: 8px;
+  left: 8px;
+  padding: 10px 18px;
+  background: var(--accent);
+  color: var(--on-accent);
+  border-radius: 8px;
+  transform: translateY(-200%);
+}
+.skip:focus { transform: none; }
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 48px;
+  padding: 9px 20px;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  transition: scale 0.16s;
+}
+.button:hover { background: color-mix(in oklab, var(--accent) 84%, var(--ink)); }
+.button:active { scale: 0.98; }
+.button.quiet { border-color: color-mix(in srgb, currentColor 30%, transparent); background: none; color: inherit; }
+.button.quiet:hover { border-color: currentColor; background: color-mix(in srgb, currentColor 6%, transparent); }
+.button.small { min-height: 40px; padding: 6px 15px; font-size: 15px; }
+.button:disabled { opacity: 0.5; cursor: not-allowed; }
+.button[data-on] { background: var(--paper); color: var(--accent); }
+
+.field { display: grid; gap: 7px; font-weight: 600; font-size: 15px; }
+.field small { color: var(--muted); font-weight: 400; font-size: 14px; }
+.field :is(input, textarea, select) {
+  width: 100%;
+  min-height: 48px;
+  padding: 11px 14px;
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--ink);
+  font-weight: 400;
+  font-size: 16.5px;
+}
+.field :is(input, textarea, select):hover { border-color: var(--accent); }
+.field textarea { min-height: 128px; resize: vertical; line-height: 1.5; }
+
+/* An icon on a patch of blue: something worked, or there's nothing there. */
+.sign { flex: none; display: grid; place-items: center; width: 54px; height: 54px; border-radius: 14px; background: var(--wash); color: var(--accent); }
+
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tags > li { font-size: 14.5px; font-weight: 500; }
+.tags > li > *, .tags > li:not(:has(> *)) { display: inline-block; padding: 3px 10px; border-radius: 6px; background: color-mix(in srgb, currentColor 7%, transparent); text-decoration: none; }
+.tags a:hover { background: var(--accent); color: var(--on-accent); }
+
+/* Long texts: posts, pages, projects, answers and lessons. */
+.prose { font-size: 17.5px; line-height: 1.7; overflow-wrap: break-word; }
+.prose > * + * { margin-top: 1.1em; }
+.prose h2 { font-size: 27px; margin-top: 1.9em; }
+.prose h3 { font-size: 21px; margin-top: 1.7em; }
+.prose h4 { font-size: 18px; margin-top: 1.5em; }
+.prose > :first-child { margin-top: 0; }
+.prose :is(h2, h3, h4) + * { margin-top: 0.7em; }
+.prose :is(h2, h3, h4) { scroll-margin-top: calc(var(--header) + 24px); }
+.prose ul { list-style: disc; padding-left: 1.25em; }
+.prose ol { list-style: decimal; padding-left: 1.4em; }
+.prose li + li { margin-top: 0.4em; }
+.prose blockquote { padding: 16px 22px; border-radius: var(--round); background: var(--soft); }
+.prose img { border-radius: var(--round); }
+.prose hr { margin: 2.4em 0; border: 0; border-top: 1px solid var(--line); }
+.prose code { font-family: var(--mono); font-size: 0.88em; }
+.prose :not(pre) > code { padding: 0.14em 0.4em; border-radius: 5px; background: color-mix(in srgb, currentColor 7%, transparent); }
+.prose pre {
+  position: relative;
+  overflow-x: auto;
+  padding: 18px 22px;
+  border-radius: 10px;
+  background: var(--room);
+  color: var(--room-ink);
+  font-size: 14.5px;
+  line-height: 1.6;
+  tab-size: 2;
+}
+.prose pre code { font-size: 1em; }
+.prose .code { position: relative; }
+.prose .code > button { position: absolute; top: 10px; right: 10px; padding: 4px 11px; border-radius: 6px; background: #2b364b; color: #f2f5fb; font: 600 13.5px/1.4 var(--text); opacity: 0; transition: opacity 0.12s; }
+.prose .code:hover > button, .prose .code > button:focus-visible { opacity: 1; }
+.prose .code > button:hover { background: #3d4b66; }
+@media (hover: none) {
+  .prose .code > button { opacity: 1; }
+  .prose .code > pre { padding-top: 50px; }
+}
+.prose .table { overflow-x: auto; }
+.prose table { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 1.5; }
+.prose :is(th, td) { padding: 11px 18px 11px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.prose .task-list-item { list-style: none; margin-left: -1.25em; }
+.prose .task-list-item input { margin-right: 0.5em; }
+
+/* Three colours are enough to find your way in a command: what to do is blue, text is green, numbers are amber. */
+.hljs-comment, .hljs-quote { color: #93a0b8; }
+.hljs-keyword, .hljs-selector-tag, .hljs-built_in, .hljs-section, .hljs-title, .hljs-name { color: #9dbcff; font-weight: 600; }
+.hljs-string, .hljs-attr, .hljs-regexp, .hljs-attribute, .hljs-symbol, .hljs-bullet { color: #86dcc3; }
+.hljs-number, .hljs-literal, .hljs-variable, .hljs-template-variable, .hljs-type { color: #f5bd7f; }
+.hljs-addition { color: #5fdc93; }
+.hljs-deletion { color: #ff9a94; }
+.hljs-emphasis { font-style: italic; }
+.hljs-strong { font-weight: 700; }
+
+@media (max-width: 860px) {
+  :root { --gutter: 20px; --header: 60px; }
+  .split { grid-template-columns: minmax(0, 1fr); }
+  .prose { font-size: 17px; }
+  .prose h2 { font-size: 24px; }
+  .prose pre { font-size: 14px; padding: 14px 16px; }
+}
+
+@media print {
+  :root, :root[data-theme] { color-scheme: light; }
+  .skip { display: none; }
 }
