@@ -1,0 +1,36 @@
+# Twice a month, looks for two things that go bad while nobody touches the code: links to
+# other sites, and packages with a known security hole. GitHub emails you when it finds one.
+name: Upkeep
+
+on:
+  schedule:
+    - cron: "23 5 1,15 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  look:
+    name: Dead links and unsafe packages
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Get the words that are on the site
+        run: npm run content
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
+          NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY }}
+      - name: Try every link to another site
+        run: node scripts/check-links.ts
+      - name: Look up the packages in the list of known security holes
+        if: ${{ !cancelled() }}
+        run: npm audit --audit-level=high

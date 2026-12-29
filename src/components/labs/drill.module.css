@@ -1,0 +1,61 @@
+/* Always dark, like the room it happens in, whatever the rest of the page is doing. */
+.game { color-scheme: dark; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 32px 40px; color: var(--room-ink); }
+/* What it's about at the top of the terminal, the pager at the bottom of it. */
+.page { display: flex; flex-direction: column; }
+.page > :last-child { margin-top: auto; }
+.title { font-size: clamp(24px, 2.2vw, 30px); line-height: 1.15; letter-spacing: -0.025em; }
+.summary { margin-block: 10px 24px; color: var(--room-muted); }
+.answer { display: inline-flex; align-items: center; justify-content: center; gap: 9px; width: 100%; min-height: 48px; margin-top: 14px; border-radius: 9px; background: #1d4fd7; color: #ffffff; font-weight: 600; transition: scale 0.14s; }
+.answer:hover { background: #163ea9; }
+.answer:active { scale: 0.98; }
+.answer:focus-visible { outline-color: #10151f; }
+
+.terminal { display: flex; flex-direction: column; height: 540px; border: 1px solid var(--room-line); border-radius: 12px; background: var(--room-deep); overflow: hidden; }
+.log { flex: 1; overflow: auto; padding: 22px 24px 10px; font: 400 14.5px/1.6 var(--mono); outline-offset: -4px; }
+.before { display: flex; flex-direction: column; gap: 18px; height: 100%; padding-bottom: 12px; color: var(--room-muted); font: 400 16px var(--text); }
+.before > div { flex: 1; min-height: 0; color: var(--room-ink); }
+.welcome { margin-bottom: 14px; color: var(--room-muted); }
+.line { margin-bottom: 12px; }
+.typed { overflow-wrap: anywhere; font-weight: 600; }
+.typed span, .input span { color: var(--room-muted); font-weight: 400; }
+.log pre { overflow-x: auto; font: inherit; color: #cdd6e6; }
+/* Somebody explains what just happened, in ordinary letters. */
+.aside { display: flex; gap: 11px; margin-top: 8px; color: #ffffff; font: 400 15.5px/1.5 var(--text); }
+.aside svg { flex: none; margin-top: 4px; color: #8db1ff; }
+
+.input { display: flex; gap: 10px; padding: 8px 24px 14px; font: 600 14.5px/1.6 var(--mono); }
+.input span { white-space: nowrap; }
+.input input { flex: 1; min-width: 0; padding: 0; border: 0; background: none; outline: none; }
+
+.buttons { display: flex; flex-wrap: wrap; gap: 7px; padding: 14px 16px 16px; border-top: 1px solid var(--room-line); background: #0d1423; }
+.buttons button { max-width: 100%; padding: 7px 13px 8px; border: 1px solid var(--room-line); border-radius: 8px; background: #1a2439; font-size: 14.5px; font-weight: 600; line-height: 1.4; text-align: left; }
+.buttons button:hover { border-color: #8db1ff; }
+.buttons code { display: block; overflow: hidden; max-width: 34ch; color: var(--room-muted); font: 400 13px/1.4 var(--mono); text-overflow: ellipsis; white-space: nowrap; }
+.buttons .hint { display: inline-flex; align-items: center; gap: 8px; background: none; }
+
+.outcome { position: relative; grid-column: 1 / -1; scroll-margin-top: 64px; margin-top: 8px; padding: 30px 40px 38px; border: 1px solid var(--room-line); border-radius: 14px; background: var(--card); }
+.lights { display: flex; gap: 7px; margin-bottom: 24px; }
+.lights i { flex: 0 1 16px; height: 7px; border-radius: 3px; background: var(--on); }
+.score strong { display: block; margin-bottom: 4px; font: 700 26px/1.15 var(--display); letter-spacing: -0.025em; }
+.lesson { max-width: 43em; margin-top: 26px; }
+.lesson :global(pre) { background: var(--room-deep); }
+.next { margin-top: 30px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .lights i { animation: up 0.3s calc(0.35s + var(--n) * 0.05s) backwards; }
+}
+@keyframes up { from { background: var(--off); } 50% { background: #ffffff; transform: scaleY(2); } }
+
+@media (max-width: 860px) {
+  .game { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .terminal { height: 500px; }
+  .terminal:not([data-open]) { display: none; }
+  .log { padding: 16px 16px 8px; font-size: 13.5px; }
+  .aside { font-size: 15px; }
+  /* Under 16 pixels an iPhone zooms in on whatever is typed into. */
+  .input { padding: 8px 16px 12px; font-size: 16px; }
+  .input span { overflow: hidden; max-width: 7.5em; text-overflow: ellipsis; }
+  .buttons { max-height: 212px; overflow-y: auto; padding: 12px; }
+  .outcome { padding: 24px 18px 28px; }
+  .lights { gap: 5px; }
+}

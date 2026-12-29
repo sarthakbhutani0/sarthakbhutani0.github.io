@@ -1,0 +1,20 @@
+/* A link to a part should land where it starts, right under the header. */
+.part { padding-block: 104px; scroll-margin-top: -24px; }
+.paper { background: var(--paper); }
+.soft { background: var(--soft); }
+
+/* What it's called on the left, what it's about on the right, along one line. */
+.head { align-items: baseline; row-gap: 14px; margin-bottom: 48px; }
+.aside { grid-column: 2; margin-top: 6px; }
+
+/* Two parts in the same colour are kept apart by a line instead. */
+.paper + .paper { padding-top: 0; }
+.paper + .paper > div > .head { padding-top: 56px; border-top: 1px solid var(--line); }
+.paper + .paper { scroll-margin-top: 0; }
+
+@media (max-width: 860px) {
+  .part { padding-block: 64px; }
+  .head { margin-bottom: 32px; }
+  .aside { grid-column: 1; }
+  .paper + .paper > div > .head { padding-top: 44px; }
+}

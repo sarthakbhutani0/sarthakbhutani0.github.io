@@ -1,0 +1,29 @@
+.race { padding: 32px 36px 36px; border-radius: 14px; }
+.lane + .lane { margin-top: 32px; }
+.lane h3 { font: 600 17px/1.35 var(--text); letter-spacing: 0; }
+.track { position: relative; height: 52px; margin-top: 10px; border: 1px solid var(--room-line); border-radius: 10px; background: var(--room-deep); container-type: inline-size; overflow: clip; }
+.track::after { content: ""; position: absolute; inset: 0 20px 0 auto; width: 20px; background: conic-gradient(#f2f5fb 25%, transparent 0 50%, #f2f5fb 0 75%, transparent 0) 0 0 / 10px 10px; opacity: 0.4; }
+/* An order on its way, with a bit of a tail. */
+.track span { position: absolute; z-index: 1; top: calc(50% - 11px); left: 14px; width: 40px; height: 22px; border-radius: 6px; background: var(--tint); }
+.track span::before { content: ""; position: absolute; top: 4px; right: 100%; width: 90px; height: 14px; background: linear-gradient(90deg, transparent, var(--tint)); opacity: 0; }
+
+/* The pace is honest: one lap takes as long as the measurements say. */
+@media (prefers-reduced-motion: no-preference) {
+  .track[data-moving] span { animation: lap var(--lap) linear infinite; }
+  .track[data-moving] span::before { opacity: 0.5; }
+}
+@keyframes lap { from { translate: -60px 0; } to { translate: calc(100cqw + 90px) 0; } }
+
+.lane dl { display: flex; flex-wrap: wrap; gap: 14px 52px; margin-top: 14px; }
+.lane dt { color: var(--room-muted); font-size: 15px; }
+.lane dd { font: 700 22px/1.3 var(--display); letter-spacing: -0.02em; }
+
+.foot { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin-top: 34px; }
+.foot :global(.button):disabled { cursor: progress; }
+
+@media (max-width: 700px) {
+  .race { padding: 22px 18px 26px; }
+  .lane dl { display: grid; gap: 6px; }
+  .lane dl > div { display: flex; align-items: baseline; justify-content: space-between; }
+  .lane dd { font-size: 18px; }
+}

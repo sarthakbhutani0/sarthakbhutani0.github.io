@@ -1,0 +1,3688 @@
+{
+  "format": 2,
+  "settings": {
+    "profile": {
+      "name": "Sarthak Bhutani",
+      "headline": "Senior infrastructure and site reliability engineer",
+      "location": "India",
+      "email": "",
+      "links": [
+        {
+          "label": "LinkedIn",
+          "url": "https://www.linkedin.com/in/sarthakbhutani/"
+        },
+        {
+          "label": "GitHub",
+          "url": "https://github.com/sarthakbhutani0"
+        },
+        {
+          "label": "Credly",
+          "url": "https://www.credly.com/users/sarthak-bhutani/badges"
+        }
+      ]
+    },
+    "home": {
+      "title": "I keep things running.",
+      "intro": "I build and run Kubernetes, Linux and networks, and I've been at it for eight years. The rack is my career so far. Go on, unplug a job.",
+      "unplugged_title": "Still running.",
+      "unplugged": "You unplugged {names}. What ran there has moved to the free bays in the others, and nobody outside noticed. That's most of my job, really.",
+      "crowded_title": "Mostly running.",
+      "crowded": "You unplugged {names}. {count} found no free bay in the others and went dark. That's an outage, if a small one.",
+      "down_title": "OK, that was all of them.",
+      "down": "You turned the lights off as well. This is usually when my phone rings.",
+      "sections": [
+        {
+          "id": "work",
+          "title": "Work",
+          "intro": "Newest first. The taller the server, the longer I stayed.",
+          "visible": true
+        },
+        {
+          "id": "labs",
+          "title": "Labs",
+          "intro": "Some things are easier to show than to explain. Nothing in here is connected to anything real, so break whatever you like.",
+          "visible": true
+        },
+        {
+          "id": "skills",
+          "title": "Skills",
+          "intro": "Press one and it says where I used it. The ones with an L I'm still learning.",
+          "visible": true
+        },
+        {
+          "id": "certifications",
+          "title": "Certifications",
+          "intro": "The list is for checking. The stickers are for moving around.",
+          "visible": true
+        },
+        {
+          "id": "writing",
+          "title": "Blog",
+          "intro": "Notes to myself, cleaned up so they might help you too.",
+          "visible": true
+        },
+        {
+          "id": "questions",
+          "title": "Questions",
+          "intro": "Infrastructure, GPUs, networks, how to get into this work. If I can answer it, the answer goes up here.",
+          "visible": true
+        },
+        {
+          "id": "contact",
+          "title": "Contact",
+          "intro": "A job, a question, a cluster that won't behave. Tell me about it.",
+          "visible": true
+        }
+      ]
+    },
+    "site": {
+      "title": "Sarthak Bhutani",
+      "description": "Senior infrastructure and site reliability engineer in India. Kubernetes, AI infrastructure, AWS, Azure, Linux and data centre networks, plus things you can break.",
+      "footer_note": "No real servers were unplugged.",
+      "guests_intro": "The lowest server in my rack belongs to visitors. Put your name on a module, say something, and you're running in production.",
+      "library_intro": "Talks, courses, books and docs that taught me something. Nobody paid to be in here.",
+      "status_url": "",
+      "contact_form": true,
+      "questions_open": true,
+      "guests_open": true,
+      "count_views": true,
+      "allow_search_engines": true,
+      "google_code": "",
+      "bing_code": ""
+    },
+    "resume": {
+      "summary": "Infrastructure and reliability engineer with more than eight years of building and running production platforms on AWS, Azure and private data centres. I design it, build it, and stay on call for it afterwards. Certified in Kubernetes administration and security (CKA, CKS), AWS, Red Hat Linux and NVIDIA AI infrastructure.",
+      "show_projects": true,
+      "file_url": ""
+    },
+    "areas": {
+      "list": [
+        {
+          "id": "infrastructure",
+          "name": "Infrastructure",
+          "intro": "Kubernetes, Linux, virtual machines and the clouds they run in. Most of the eight years went into this.",
+          "body": "What I usually get asked to do:\n\n- Move something old onto Kubernetes without anyone noticing.\n- Build servers and clusters from code, so the next one is the same as the last one.\n- Find out why it's slow, or why it costs that much.\n\nI've done this in the cloud (AWS and Azure), and in data centres with vSphere and KVM."
+        },
+        {
+          "id": "ai",
+          "name": "AI infrastructure",
+          "intro": "GPUs are very expensive and they hate waiting. My part is everything around them: the cluster, the network, and storage that keeps up.",
+          "body": "Two sides to this one.\n\n**The machines.** Drivers, scheduling, sharing cards between jobs, and storage fast enough that nobody waits for a file. It's Kubernetes with very expensive hardware, and [NVIDIA's exam](/#certifications) on running it is one of the ones I passed.\n\n**The models.** At work I follow what language models do in production: prompts, tool calls, tokens, speed and cost.\n\nNext on my list is serving models to a lot of people at once. If you're wondering what fits on which card, [try the calculator](/labs/will-it-fit/)."
+        },
+        {
+          "id": "low-latency",
+          "name": "Low latency and HFT",
+          "intro": "Trading systems count time in nanoseconds. I come at it from the infrastructure side: fast storage, fast networks, and Linux that stays out of the way. The rest I'm still learning, so mind the L-plates.",
+          "body": "To be clear: I haven't worked at a trading firm. I've spent years on the things underneath one.\n\n**Done at work:** storage over RDMA, getting 20 times the reads out of the same disks, bonded links, jumbo frames, clocks that agree with each other, and finding out what a Linux process is really waiting for.\n\n**Learning now:** order books, keeping threads close to their memory, and networking that skips the kernel. I write down what I learn, and there's [an order book you can race](/labs/order-book/).\n\nIf you do this for a living and see something wrong here, please [tell me](/ask/)."
+        },
+        {
+          "id": "networking",
+          "name": "Networking",
+          "intro": "Where I started: Cisco TAC, helping people whose data centre was down. ACI, Nexus, routing, DNS and a lot of cables.",
+          "body": "I started here, taking the calls nobody else could close at Cisco TAC: UCS, ACI, Nexus and HyperFlex. Later I built an ACI and VXLAN network myself, for a new data centre.\n\nIt's still the first place I look. A lot of \"the app is slow\" turns out to be a cable, an MTU or a name that points to the wrong place."
+        },
+        {
+          "id": "security",
+          "name": "Security",
+          "intro": "Locking down clusters, servers and switches, then having something to show the auditor.",
+          "body": "I'm certified for Kubernetes security (CKS), and most of what I do is the unglamorous part:\n\n- checking devices and servers against a standard, by script, and keeping the evidence\n- putting scans in the pipeline, so problems get caught before they ship\n- giving everything the least access that still works\n\nThis site gets the same treatment. [Here's how](/how-this-site-runs/)."
+        },
+        {
+          "id": "observability",
+          "name": "Observability",
+          "intro": "Graphs, logs and alerts that tell you something is wrong before your users do. And being the one who gets the call.",
+          "body": "I was the first one called at Akamai for four years. That teaches you what a good alert looks like: it's rare, it's true, and it tells you what to do.\n\nI built the team's monitoring there on OpenTelemetry, Grafana, Loki and VictoriaMetrics.\n\nCurious what being on call feels like? [Here's a pager](/labs/on-call/). The machines are pretend."
+        }
+      ]
+    }
+  },
+  "experience": [
+    {
+      "id": "6d8e08d5-fcd5-48b5-9830-6b0ae550df2f",
+      "kind": "job",
+      "company": "Global Infotech / BayView Asset Management",
+      "label": "BayView",
+      "tape": "YOU ARE HERE",
+      "area": "security",
+      "title": "Senior Infrastructure Engineer 2",
+      "location": "New Delhi",
+      "started_on": "2026-03-01",
+      "ended_on": null,
+      "story": "When production misbehaves it ends up with me. Kubernetes, Linux, and finding out why it broke.",
+      "points": [
+        "Wrote Python that logs in to Cisco switches and routers, checks them against 45 CIS Benchmark controls, and writes the evidence report by itself.",
+        "Lead incidents on Kubernetes and Linux: get it working, find the cause, write it down so it doesn't come back."
+      ],
+      "visible": true
+    },
+    {
+      "id": "0a5fea99-351f-45fb-8c36-c4f55936162e",
+      "kind": "job",
+      "company": "Akamai Technologies",
+      "label": "Akamai",
+      "tape": "DO NOT UNPLUG",
+      "area": "infrastructure",
+      "title": "Site Reliability Engineer 2",
+      "location": "Bengaluru",
+      "started_on": "2022-03-01",
+      "ended_on": "2026-03-31",
+      "story": "Four years as the first one called when Kubernetes or Linux had a problem. In between the calls we moved more than 300 virtual machines and built a data centre.",
+      "points": [
+        "Led the move of 300+ core Linux machines to Kubernetes with no downtime. Blue-green every time: new one up, traffic over, old one kept until the new one behaves.",
+        "Led a data centre build from the first drawing to the day live customers moved in. vSphere, vSAN, Cisco ACI, and Ansible and Terraform for the servers.",
+        "Got us out of a colocation vendor and renegotiated the spares. About $60K less every month.",
+        "Built the monitoring on OpenTelemetry, Grafana, Loki and VictoriaMetrics, then cleaned up the alerts so a page means something.",
+        "Designed our side of Azure and the link back to our own data centres, and kept AWS as code.",
+        "Automated the repairs we kept doing by hand, across VMware, KVM, Kubernetes, AWS and Azure."
+      ],
+      "visible": true
+    },
+    {
+      "id": "a13b198d-d9a5-47b9-8871-3ce8a75cab7a",
+      "kind": "job",
+      "company": "Capgemini (formerly Altran)",
+      "label": "Cisco TAC",
+      "tape": "",
+      "area": "networking",
+      "title": "Network Engineer, Cisco TAC",
+      "location": "Gurugram",
+      "started_on": "2019-06-01",
+      "ended_on": "2022-03-31",
+      "story": "You open a case with Cisco because your data centre is down, and someone picks it up. That was me.",
+      "points": [
+        "Took escalations on UCS, ACI, Nexus, HyperFlex and VMware from customers all over the world, with the SLA clock running.",
+        "Wrote the root cause analysis they got afterwards.",
+        "Trained the new hires."
+      ],
+      "visible": true
+    },
+    {
+      "id": "f5115cfe-bc4f-4ce7-a774-517365e6c301",
+      "kind": "job",
+      "company": "MyConnectSolutions",
+      "label": "MyConnect",
+      "tape": "",
+      "area": "observability",
+      "title": "Network and System Administrator",
+      "location": "New Delhi",
+      "started_on": "2018-09-01",
+      "ended_on": "2019-05-31",
+      "story": "Where I started. Servers, firewall, network, and everything else in the building with a plug.",
+      "points": [
+        "Looked after Windows Server (Active Directory, DHCP, DNS) and the virtual machines on Hyper-V.",
+        "Cisco ASA and Meraki for the network, UCS for the servers, SolarWinds to keep an eye on it all."
+      ],
+      "visible": true
+    }
+  ],
+  "projects": [
+    {
+      "id": "3d153429-6e97-4f70-82c4-3b74e490e4de",
+      "slug": "vms-to-kubernetes",
+      "title": "300+ virtual machines to Kubernetes",
+      "summary": "Moving Akamai's core Linux machines onto Kubernetes while people kept using them.",
+      "before": "300+ core Linux VMs",
+      "after": "Kubernetes, shipped through Azure DevOps",
+      "result": "Zero downtime",
+      "area": "infrastructure",
+      "experience_id": "0a5fea99-351f-45fb-8c36-c4f55936162e",
+      "finished": true,
+      "body": "More than 300 core Linux machines at Akamai had to move to Kubernetes. They were in use the whole time, so \"we'll be down on Sunday\" wasn't an option. I led the move.\n\n## How it worked\n\nEvery cutover was blue-green, through the Azure DevOps pipeline:\n\n1. The Kubernetes version comes up next to the old one.\n2. Traffic moves over.\n3. The old one stays where it is until the new one has behaved for a while.\n\nIf something looked wrong, going back was the same step in the other direction. That's what lets you do it on a normal working day.\n\n## How it ended\n\nWith zero downtime.",
+      "tags": [
+        "Kubernetes",
+        "Linux",
+        "Azure DevOps"
+      ],
+      "links": [],
+      "cover": "",
+      "visible": true,
+      "position": 0,
+      "updated_at": "2026-12-28T09:00:00.000Z"
+    },
+    {
+      "id": "72587e67-e9ab-4787-a686-f9a572bac260",
+      "slug": "data-centre-build",
+      "title": "A data centre from a blank page",
+      "summary": "From the first drawing and the parts list to live customers moving in.",
+      "before": "A drawing and a parts list",
+      "after": "vSphere, vSAN and Cisco ACI, built from code",
+      "result": "Live customers moved in",
+      "area": "networking",
+      "experience_id": "0a5fea99-351f-45fb-8c36-c4f55936162e",
+      "finished": true,
+      "body": "I led this one from start to finish: the design documents, the list of parts to order, the build, and moving customers in at the end.\n\n## What went in\n\n- **Servers** that install themselves, with Ansible and Terraform\n- **vSphere** to run the virtual machines, with **vSAN** using the servers' own disks for storage\n- **Cisco ACI** and a **Nexus VXLAN** fabric for the network\n\n## The part I like\n\nA data centre is a lot of small decisions that are cheap on paper and expensive once the rack is full. So most of the work happens before the first cable.",
+      "tags": [
+        "Cisco ACI",
+        "VXLAN",
+        "vSphere",
+        "vSAN",
+        "Ansible",
+        "Terraform"
+      ],
+      "links": [],
+      "cover": "",
+      "visible": true,
+      "position": 1,
+      "updated_at": "2026-12-28T09:00:00.000Z"
+    },
+    {
+      "id": "b7f98fb3-310b-5351-a305-d1bf12e666ac",
+      "slug": "monitoring-that-means-something",
+      "title": "Monitoring that means something",
+      "summary": "Metrics, logs and traces in one place, and fewer alerts at 3 am.",
+      "before": "Alerts nobody could act on",
+      "after": "OpenTelemetry, Grafana, Loki and VictoriaMetrics",
+      "result": "Pages you can act on",
+      "area": "observability",
+      "experience_id": "0a5fea99-351f-45fb-8c36-c4f55936162e",
+      "finished": true,
+      "body": "I built the team's monitoring at Akamai:\n\n- **OpenTelemetry** to collect everything the same way\n- **VictoriaMetrics** for the numbers, **Loki** for the logs\n- **Grafana** to look at both without changing tabs\n\nThen the less glamorous half: going through the Prometheus alerts and the Alertmanager routing. An alert that doesn't tell you what to do next is just noise that knows your phone number.",
+      "tags": [
+        "OpenTelemetry",
+        "Grafana",
+        "Loki",
+        "VictoriaMetrics",
+        "Alertmanager"
+      ],
+      "links": [],
+      "cover": "",
+      "visible": true,
+      "position": 2,
+      "updated_at": "2026-12-28T09:00:00.000Z"
+    },
+    {
+      "id": "a7caf514-a2f6-4d5e-8871-da653f9ad22b",
+      "slug": "cis-audits-for-cisco",
+      "title": "A script that audits Cisco switches",
+      "summary": "The CIS Benchmark for Cisco, as Python that logs in, checks and writes the report.",
+      "before": "A long PDF and a spreadsheet",
+      "after": "Python for IOS-XE and NX-OS",
+      "result": "45 controls, with evidence",
+      "area": "security",
+      "experience_id": "6d8e08d5-fcd5-48b5-9830-6b0ae550df2f",
+      "finished": true,
+      "body": "The CIS Benchmark says how a Cisco device should be set up. Checking it by hand takes ages, and it's out of date as soon as somebody logs in and changes something.\n\nSo I wrote it in Python: 45 controls, for IOS-XE and NX-OS. Every check writes down what it saw and on which device, so the auditor gets proof and not just a green tick.\n\nI can't share the tool itself.",
+      "tags": [
+        "Python",
+        "CIS Benchmark",
+        "Cisco IOS-XE",
+        "Cisco NX-OS"
+      ],
+      "links": [],
+      "cover": "",
+      "visible": true,
+      "position": 3,
+      "updated_at": "2026-12-28T09:00:00.000Z"
+    },
+    {
+      "id": "c863238d-958b-4a34-8c3b-db2993e051b0",
+      "slug": "leaving-a-colo",
+      "title": "Leaving a colocation vendor",
+      "summary": "Out of somebody else's building, into one Akamai already owned, with better terms on the spare parts.",
+      "before": "A vendor's site and its spares contracts",
+      "after": "Akamai's own site, on new terms",
+      "result": "About $720K a year saved",
+      "area": "infrastructure",
+      "experience_id": "0a5fea99-351f-45fb-8c36-c4f55936162e",
+      "finished": true,
+      "body": "Part of the platform lived in a vendor's data centre. Akamai already owned a site that could take it, so I led the move.\n\n## Where the money was\n\nTwo places:\n\n- the rent, which stopped when we left\n- the contracts for spare parts, which we renegotiated on the way\n\nTogether that came to about $60K a month, or roughly $720K a year.",
+      "tags": [
+        "Data centre",
+        "Cost",
+        "Migration"
+      ],
+      "links": [],
+      "cover": "",
+      "visible": true,
+      "position": 4,
+      "updated_at": "2026-12-28T09:00:00.000Z"
+    },
+    {
+      "id": "9268f0fe-ce47-5003-a936-1cc0ccc46cfe",
+      "slug": "this-site",
+      "title": "This site",
+      "summary": "A portfolio that gets tested, deployed and watched like it matters.",
+      "before": "A page I didn't like",
+      "after": "Next.js, Postgres, GitHub Actions",
+      "result": "It's running",
+      "area": "infrastructure",
+      "experience_id": null,
+      "finished": true,
+      "body": "I look after other people's systems, so mine had better work.\n\n- Every page is a plain file, so there's no server to patch and nothing to wake me up.\n- The words live in a Postgres database, and I edit them in an admin page I built for it.\n- Every change is tested in a real browser before it goes out. If a test fails, the old version stays up.\n- The rack on the front page moves its modules around with the same idea as Kubernetes' scheduler. Unplug a server and see.\n\nI built it with a coding agent. It typed most of the code, and I decided what it should do. The [long version](/how-this-site-runs/) says how all of it fits together.",
+      "tags": [
+        "Next.js",
+        "TypeScript",
+        "Postgres",
+        "GitHub Actions",
+        "Three.js"
+      ],
+      "links": [
+        {
+          "label": "How this site runs",
+          "url": "/how-this-site-runs/"
+        }
+      ],
+      "cover": "",
+      "visible": true,
+      "position": 5,
+      "updated_at": "2026-12-28T09:00:00.000Z"
+    }
+  ],
+  "certifications": [
+    {
+      "id": "fc608217-4224-4e76-87ca-d6c33fe8531a",
+      "name": "Certified Kubernetes Security Specialist",
+      "short_name": "CKS",
+      "issuer": "The Linux Foundation",
+      "area": "security",
+      "issued_on": "2026-02-03",
+      "expires_on": "2028-02-03",
+      "verify_url": "https://www.credly.com/users/sarthak-bhutani/badges",
+      "visible": true
+    },
+    {
+      "id": "50b4a9a4-a67b-4a87-ad49-e1524508c954",
+      "name": "Certified Kubernetes Administrator",
+      "short_name": "CKA",
+      "issuer": "The Linux Foundation",
+      "area": "infrastructure",
+      "issued_on": "2025-12-15",
+      "expires_on": "2027-12-15",
+      "verify_url": "https://www.credly.com/users/sarthak-bhutani/badges",
+      "visible": true
+    },
+    {
+      "id": "357e2772-8467-41bf-b1b8-d80543092f44",
+      "name": "NVIDIA-Certified Associate: AI Infrastructure and Operations",
+      "short_name": "NCA-AIIO",
+      "issuer": "NVIDIA",
+      "area": "ai",
+      "issued_on": "2025-12-08",
+      "expires_on": "2027-12-08",
+      "verify_url": "https://www.credly.com/users/sarthak-bhutani/badges",
+      "visible": true
+    },
+    {
+      "id": "fd5afd17-bc6f-44ff-a4ec-2fa44b4e9edb",
+      "name": "AWS Certified AI Practitioner",
+      "short_name": "AWS AIF",
+      "issuer": "Amazon Web Services",
+      "area": "ai",
+      "issued_on": "2025-11-03",
+      "expires_on": "2028-11-03",
+      "verify_url": "https://www.credly.com/users/sarthak-bhutani/badges",
+      "visible": true
+    },
+    {
+      "id": "c54dc5c2-72ac-4e12-817c-b250724e10f8",
+      "name": "AWS Certified Solutions Architect, Associate",
+      "short_name": "AWS SAA",
+      "issuer": "Amazon Web Services",
+      "area": "infrastructure",
+      "issued_on": "2025-05-26",
+      "expires_on": "2028-05-26",
+      "verify_url": "https://www.credly.com/users/sarthak-bhutani/badges",
+      "visible": true
+    },
+    {
+      "id": "2cf43c9b-61b0-40a5-9fe3-d9c0173729ee",
+      "name": "Red Hat Certified System Administrator",
+      "short_name": "RHCSA",
+      "issuer": "Red Hat",
+      "area": "infrastructure",
+      "issued_on": "2024-09-20",
+      "expires_on": "2027-09-20",
+      "verify_url": "",
+      "visible": true
+    },
+    {
+      "id": "0d15dac0-3604-4754-b67e-db0746289148",
+      "name": "Oracle Cloud Infrastructure 2023 Foundations Associate",
+      "short_name": "OCI",
+      "issuer": "Oracle",
+      "area": "infrastructure",
+      "issued_on": "2023-12-02",
+      "expires_on": "2025-12-02",
+      "verify_url": "",
+      "visible": true
+    },
+    {
+      "id": "c91d3d14-75ac-4fa2-bd43-1709edd0e579",
+      "name": "Nutanix Certified Professional, Multicloud Infrastructure 6",
+      "short_name": "NCP-MCI",
+      "issuer": "Nutanix",
+      "area": "infrastructure",
+      "issued_on": "2023-09-09",
+      "expires_on": "2026-09-07",
+      "verify_url": "",
+      "visible": true
+    },
+    {
+      "id": "ea938f59-b0bc-4d62-83e3-89c38fbe300b",
+      "name": "Nutanix Certified Associate 6",
+      "short_name": "NCA",
+      "issuer": "Nutanix",
+      "area": "infrastructure",
+      "issued_on": "2023-05-20",
+      "expires_on": "2026-05-18",
+      "verify_url": "",
+      "visible": true
+    },
+    {
+      "id": "3349641d-3582-4499-8535-603f7c2a9679",
+      "name": "Cisco Certified Specialist, Data Center Core",
+      "short_name": "DCCOR",
+      "issuer": "Cisco",
+      "area": "networking",
+      "issued_on": "2021-04-25",
+      "expires_on": "2024-04-25",
+      "verify_url": "",
+      "visible": true
+    },
+    {
+      "id": "0f4b0b52-7e0c-4c53-8d54-5d6c9a1f7a01",
+      "name": "Google Cloud Professional certification",
+      "short_name": "GCP PRO",
+      "issuer": "Google Cloud",
+      "area": "infrastructure",
+      "issued_on": null,
+      "expires_on": null,
+      "verify_url": "",
+      "visible": true
+    },
+    {
+      "id": "0f4b0b52-7e0c-4c53-8d54-5d6c9a1f7a02",
+      "name": "AWS Certified Solutions Architect, Professional",
+      "short_name": "AWS SAP",
+      "issuer": "Amazon Web Services",
+      "area": "infrastructure",
+      "issued_on": null,
+      "expires_on": null,
+      "verify_url": "",
+      "visible": true
+    },
+    {
+      "id": "0f4b0b52-7e0c-4c53-8d54-5d6c9a1f7a03",
+      "name": "GitHub Actions",
+      "short_name": "GH-200",
+      "issuer": "GitHub",
+      "area": "infrastructure",
+      "issued_on": null,
+      "expires_on": null,
+      "verify_url": "",
+      "visible": true
+    },
+    {
+      "id": "0f4b0b52-7e0c-4c53-8d54-5d6c9a1f7a04",
+      "name": "Microsoft Certified: Azure Administrator Associate",
+      "short_name": "AZ-104",
+      "issuer": "Microsoft",
+      "area": "infrastructure",
+      "issued_on": null,
+      "expires_on": null,
+      "verify_url": "",
+      "visible": true
+    }
+  ],
+  "skill_groups": [
+    {
+      "id": "a5134613-d504-5cd5-a283-c3de388c9a43",
+      "name": "Kubernetes",
+      "area": "infrastructure",
+      "visible": true,
+      "position": 0,
+      "skills": [
+        {
+          "name": "Kubernetes",
+          "level": "work",
+          "note": "300+ virtual machines moved onto it at Akamai. Nobody noticed, which was the plan.",
+          "box": "0a5fea99-351f-45fb-8c36-c4f55936162e"
+        },
+        {
+          "name": "kubeadm",
+          "level": "work",
+          "note": "Three bare servers go in, a cluster with a highly available control plane comes out.",
+          "box": null
+        },
+        {
+          "name": "Amazon EKS",
+          "level": "work",
+          "note": "Kubernetes on AWS, kept as code like the rest of it.",
+          "box": "0a5fea99-351f-45fb-8c36-c4f55936162e"
+        },
+        {
+          "name": "Azure Kubernetes Service",
+          "level": "work",
+          "note": "Kubernetes on Azure: set it up, look after it.",
+          "box": null
+        },
+        {
+          "name": "Cluster upgrades",
+          "level": "work",
+          "note": "Site by site, one at a time. The test site always goes first.",
+          "box": "0a5fea99-351f-45fb-8c36-c4f55936162e"
+        },
+        {
+          "name": "Argo CD",
+          "level": "work",
+          "note": "Git says what should be running, Argo CD makes it true.",
+          "box": null
+        },
+        {
+          "name": "Helm",
+          "level": "work",
+          "note": "Charts, and the house rules for writing them.",
+          "box": null
+        },
+        {
+          "name": "etcd",
+          "level": "work",
+          "note": "The cluster's memory. I've had to recover it.",
+          "box": null
+        },
+        {
+          "name": "Longhorn",
+          "level": "work",
+          "note": "Volumes made from the servers' own disks, with copies on more than one of them.",
+          "box": null
+        },
+        {
+          "name": "MetalLB",
+          "level": "work",
+          "note": "Load balancer addresses for clusters with no cloud underneath.",
+          "box": "0a5fea99-351f-45fb-8c36-c4f55936162e"
+        },
+        {
+          "name": "kube-vip",
+          "level": "work",
+          "note": "One address in front of three control planes.",
+          "box": null
+        },
+        {
+          "name": "containerd",
+          "level": "work",
+          "note": "The part that actually starts the containers.",
+          "box": null
+        },
+        {
+          "name": "Linode Kubernetes Engine",
+          "level": "work",
+          "note": "A proof of concept on Akamai's own cloud.",
+          "box": "0a5fea99-351f-45fb-8c36-c4f55936162e"
+        },
+        {
+          "name": "Karpenter",
+          "level": "learning",
+          "note": "Adds a node when a pod needs one, takes it away after.",
+          "box": null
+        },
+        {
+          "name": "Google Kubernetes Engine",
+          "level": "learning",
+          "note": "Part of studying for the Google Cloud exam.",
+          "box": null
+        },
+        {
+          "name": "CloudNativePG",
+          "level": "learning",
+          "note": "Postgres that Kubernetes looks after by itself.",
+          "box": null
+        },
+        {
+          "name": "Service mesh",
+          "level": "learning",
+          "note": "Encryption and retries between services, without touching the services.",
+          "box": null
+        }
+      ]
+    },
+    {
+      "id": "d89a2762-68d2-5e34-a12b-6458267b537e",
+      "name": "Cloud",
+      "area": "infrastructure",
+      "visible": true,
+      "position": 1,
+      "skills": [
+        {
+          "name": "AWS",
+          "level": "work",
+          "note": "EC2, EKS, S3, IAM and VPC, all kept as code.",
+          "box": "0a5fea99-351f-45fb-8c36-c4f55936162e"
+        },
+        {
+          "name": "Azure",
+          "level": "work",
+          "note": "Designed our side of it: networks, machines, access, load balancers.",
+          "box": "0a5fea99-351f-45fb-8c36-c4f55936162e"
+        },
+        {
+          "name": "VPC and subnets",
+          "level": "work",
+          "note": "Who can reach what, decided before anything is built.",
+          "box": null
+        },
+        {
+          "name": "IAM",
+          "level": "work",
+          "note": "The least access that still works.",
+          "box": null
+        },
+        {
+          "name": "ExpressRoute",
+          "level": "work",
+          "note": "A private line from our own data centres to Azure.",
+          "box": "0a5fea99-351f-45fb-8c36-c4f55936162e"
+        },
+        {
+          "name": "ECS and Fargate",
+          "level": "work",
+          "note": "Containers with no servers to patch.",
+          "box": null
+        },
+        {
+          "name": "Lambda",
+          "level": "work",
+          "note": "Small functions that only cost money while they run.",
+          "box": null
+        },
+        {
+          "name": "S3",
+          "level": "work",
+          "note": "",
+          "box": null
+        },
+        {
+          "name": "RDS",
+          "level": "work",
+          "note": "Postgres that somebody else backs up. Test the restore anyway.",
+          "box": null
+        },
+        {
+          "name": "ECR",
+          "level": "work",
+          "note": "",
+          "box": null
+        },
+        {
+          "name": "CloudFront",
+          "level": "work",
+          "note": "",
+          "box": null
+        },
+        {
+          "name": "CloudWatch",
+          "level": "work",
+          "note": "",
+          "box": null
+        },
+        {
+          "name": "Secrets Manager",
+          "level": "work",
+          "note": "",
+          "box": null
+        },
+        {
+          "name": "Oracle Cloud",
+          "level": "exam",
+          "note": "Foundations certificate, 2023.",
+          "box": null
+        },
+        {
+          "name": "Google Cloud",
+          "level": "learning",
+          "note": "Studying for the professional exam.",
+          "box": null
+        }
+      ]
+    },
+    {
+      "id": "ccb21e06-dd85-59ed-a8de-9d0dcaf3194e",
+      "name": "Code and pipelines",
+      "area": "infrastructure",
+      "visible": true,
+      "position": 2,
+      "skills": [
+        {
+          "name": "Terraform",
+          "level": "work",
+          "note": "AWS and a new data centre, written down as code.",
+          "box": "0a5fea99-351f-45fb-8c36-c4f55936162e"
+        },
+        {
+          "name": "Ansible",
+          "level": "work",
+          "note": "One host first, with tags, so a rollout can't surprise me.",
+          "box": "0a5fea99-351f-45fb-8c36-c4f55936162e"
+        },
+        {
+          "name": "Python",
+          "level": "work",
+          "note": "Checks 45 things on every switch and writes the report too.",
+          "box": "6d8e08d5-fcd5-48b5-9830-6b0ae550df2f"
+        },
+        {
+          "name": "Bash",
+          "level": "work",
+          "note": "Glue. A lot of it.",
+          "box": null
+        },
+        {
+          "name": "Azure DevOps",
+          "level": "work",
+          "note": "Every blue-green cutover went through its pipelines.",
+          "box": "0a5fea99-351f-45fb-8c36-c4f55936162e"
+        },
+        {
+          "name": "Jenkins",
+          "level": "work",
+          "note": "Builds, tests and security scans, one after the other.",
+          "box": null
+        },
+        {
+          "name": "GitHub Actions",
+          "level": "built",
+          "note": "Tests this site and puts it online. I'm studying for the exam as well.",
+          "box": null
+        },
+        {
+          "name": "Docker",
+          "level": "work",
+          "note": "Small images, built in stages.",
+          "box": null
+        },
+        {
+          "name": "Git",
+          "level": "work",
+          "note": "If it isn't in Git it didn't happen.",
+          "box": null
+        },
+        {
+          "name": "Bitbucket",
+          "level": "work",
+          "note": "",
+          "box": null
+        },
+        {
+          "name": "JFrog Artifactory",
+          "level": "work",
+          "note": "",
+          "box": null
+        },
+        {
+          "name": "TypeScript",
+          "level": "built",
+          "note": "This site and two private apps, with a coding agent doing a lot of the typing.",
+          "box": null
+        },
+        {
+          "name": "Next.js",
+          "level": "built",
+          "note": "What you're looking at right now.",
+          "box": null
+        },
+        {
+          "name": "Go",
+          "level": "learning",
+          "note": "Early days: a small agent that follows log files.",
+          "box": null
+        },
+        {
+          "name": "Packer",
+          "level": "learning",
+          "note": "Machine images from a recipe.",
+          "box": null
+        }
+      ]
+    },
+    {
+      "id": "4e15de0b-1acb-50a4-a2bf-ea2d06027618",
+      "name": "Linux and virtual machines",
+      "area": "infrastructure",
+      "visible": true,
+      "position": 3,
+      "skills": [
+        {
+          "name": "Linux",
+          "level": "work",
+          "note": "Kernel, filesystems, memory, I/O. When production breaks, it usually ends down here.",
+          "box": "0a5fea99-351f-45fb-8c36-c4f55936162e"
+        },
+        {
+          "name": "KVM and libvirt",
+          "level": "work",
+          "note": "Built the hosts, then the machines on them, all from Ansible.",
+          "box": "0a5fea99-351f-45fb-8c36-c4f55936162e"
+        },
+        {
+          "name": "Ubuntu autoinstall",
+          "level": "work",
+          "note": "Servers that install themselves, disks and network included.",
+          "box": "0a5fea99-351f-45fb-8c36-c4f55936162e"
+        },
+        {
+          "name": "Red Hat Enterprise Linux",
+          "level": "exam",
+          "note": "RHCSA. The exam is a live machine and a clock.",
+          "box": null
+        },
+        {
+          "name": "VMware vSphere",
+          "level": "work",
+          "note": "Ran a whole new data centre on it.",
+          "box": "0a5fea99-351f-45fb-8c36-c4f55936162e"
+        },
+        {
+          "name": "VMware vSAN",
+          "level": "work",
+          "note": "Shared storage made from the servers' own disks.",
+          "box": "0a5fea99-351f-45fb-8c36-c4f55936162e"
+        },
+        {
+          "name": "vCenter",
+          "level": "work",
+          "note": "Moved virtual machines from an old one to a new one.",
+          "box": "0a5fea99-351f-45fb-8c36-c4f55936162e"
+        },
+        {
+          "name": "ESXi",
+          "level": "work",
+          "note": "Installed by script, repaired from the shell.",
+          "box": "a13b198d-d9a5-47b9-8871-3ce8a75cab7a"
+        },
+        {
+          "name": "NSX-T",
+          "level": "work",
+          "note": "",
+          "box": null
+        },
+        {
+          "name": "Hyper-V",
+          "level": "work",
+          "note": "The virtual machines at my first job ran on it.",
+          "box": "f5115cfe-bc4f-4ce7-a774-517365e6c301"
+        },
+        {
+          "name": "Windows Server",
+          "level": "work",
+          "note": "DNS, DHCP and updates for the whole office.",
+          "box": "f5115cfe-bc4f-4ce7-a774-517365e6c301"
+        },
+        {
+          "name": "Active Directory",
+          "level": "work",
+          "note": "Who you are, and what you're allowed to open.",
+          "box": "f5115cfe-bc4f-4ce7-a774-517365e6c301"
+        },
+        {
+          "name": "Nutanix",
+          "level": "exam",
+          "note": "Two certificates, NCA and NCP. Both have expired since.",
+          "box": null
+        },
+        {
+          "name": "LVM",
+          "level": "work",
+          "note": "Making a disk bigger without starting over.",
+          "box": "0a5fea99-351f-45fb-8c36-c4f55936162e"
+        },
+        {
+          "name": "netplan",
+          "level": "work",
+          "note": "Wrote playbooks that check a server's network config before they touch it.",
+          "box": "0a5fea99-351f-45fb-8c36-c4f55936162e"
+        },
+        {
+          "name": "Network namespaces",
+          "level": "work",
+          "note": "Several networks living on one Linux machine.",
+          "box": "0a5fea99-351f-45fb-8c36-c4f55936162e"
+        },
+        {
+          "name": "SELinux",
+          "level": "exam",
+          "note": "RHCSA. And no, the fix isn't turning it off.",
+          "box": null
+        }
+      ]
+    },
+    {
+      "id": "510b8513-67d9-55b8-ac5c-8862cde6587e",
+      "name": "Servers and storage",
+      "area": "infrastructure",
+      "visible": true,
+      "position": 4,
+      "skills": [
+        {
+          "name": "Cisco UCS",
+          "level": "work",
+          "note": "B, C and X series. I've reviewed two of them on PeerSpot.",
+          "box": "a13b198d-d9a5-47b9-8871-3ce8a75cab7a"
+        },
+        {
+          "name": "Cisco HyperFlex",
+          "level": "work",
+          "note": "Disks, datastores, upgrades, adding nodes. I know where it hurts.",
+          "box": "a13b198d-d9a5-47b9-8871-3ce8a75cab7a"
+        },
+        {
+          "name": "Data centre builds",
+          "level": "work",
+          "note": "From the first drawing and the parts list to customers moving in.",
+          "box": "0a5fea99-351f-45fb-8c36-c4f55936162e"
+        },
+        {
+          "name": "Dell PowerEdge",
+          "level": "work",
+          "note": "Firmware, alerts, and the odd disk that gave up.",
+          "box": "0a5fea99-351f-45fb-8c36-c4f55936162e"
+        },
+        {
+          "name": "iDRAC and OpenManage",
+          "level": "work",
+          "note": "Updated a whole site's firmware without walking up to a single server.",
+          "box": "0a5fea99-351f-45fb-8c36-c4f55936162e"
+        },
+        {
+          "name": "Dell PowerStore",
+          "level": "work",
+          "note": "Reviewed this one on PeerSpot too.",
+          "box": null
+        },
+        {
+          "name": "NetBox",
+          "level": "work",
+          "note": "If it isn't in NetBox, it doesn't exist.",
+          "box": "0a5fea99-351f-45fb-8c36-c4f55936162e"
+        },
+        {
+          "name": "TrueNAS and NFS",
+          "level": "work",
+          "note": "Shared storage for virtual machines.",
+          "box": "0a5fea99-351f-45fb-8c36-c4f55936162e"
+        },
+        {
+          "name": "Cohesity",
+          "level": "work",
+          "note": "",
+          "box": "0a5fea99-351f-45fb-8c36-c4f55936162e"
+        },
+        {
+          "name": "Veeam",
+          "level": "work",
+          "note": "",
+          "box": "a13b198d-d9a5-47b9-8871-3ce8a75cab7a"
+        }
+      ]
+    },
+    {
+      "id": "c81175d5-7685-53fa-aeb3-f79e82f2b464",
+      "name": "Data",
+      "area": "infrastructure",
+      "visible": true,
+      "position": 5,
+      "skills": [
+        {
+          "name": "PostgreSQL",
+          "level": "work",
+          "note": "The words on this site live in it, for one.",
+          "box": null
+        },
+        {
+          "name": "DynamoDB",
+          "level": "work",
+          "note": "",
+          "box": null
+        },
+        {
+          "name": "Glue and Athena",
+          "level": "work",
+          "note": "Asking questions in SQL about files that are just sitting in S3.",
+          "box": null
+        },
+        {
+          "name": "Redis",
+          "level": "work",
+          "note": "",
+          "box": null
+        },
+        {
+          "name": "RabbitMQ",
+          "level": "work",
+          "note": "",
+          "box": null
+        },
+        {
+          "name": "Microsoft SQL Server",
+          "level": "work",
+          "note": "",
+          "box": null
+        },
+        {
+          "name": "ZooKeeper",
+          "level": "work",
+          "note": "HyperFlex leans on it. First question is always who's the leader.",
+          "box": "a13b198d-d9a5-47b9-8871-3ce8a75cab7a"
+        },
+        {
+          "name": "SQLite",
+          "level": "built",
+          "note": "For my own apps. Backups are encrypted, then opened again to check they work.",
+          "box": null
+        }
+      ]
+    },
+    {
+      "id": "d66faef0-ce7d-53ad-a7f5-20ae787df5e2",
+      "name": "GPU clusters",
+      "area": "ai",
+      "visible": true,
+      "position": 6,
+      "skills": [
+        {
+          "name": "NVIDIA GPU Operator",
+          "level": "work",
+          "note": "Drivers and monitoring on every GPU node, so I don't install them by hand.",
+          "box": null
+        },
+        {
+          "name": "GPU scheduling",
+          "level": "work",
+          "note": "Whole cards for the big jobs, shared ones for the small jobs.",
+          "box": null
+        },
+        {
+          "name": "GPU time-slicing",
+          "level": "work",
+          "note": "One card, many pods. Read the small print first.",
+          "box": null
+        },
+        {
+          "name": "BeeGFS",
+          "level": "work",
+          "note": "A file system spread over several servers, so the GPUs aren't sat waiting for data.",
+          "box": null
+        },
+        {
+          "name": "Bare-metal GPU servers",
+          "level": "work",
+          "note": "From an empty machine to one that takes jobs.",
+          "box": null
+        },
+        {
+          "name": "Inference serving",
+          "level": "learning",
+          "note": "Running a finished model for lots of people at once.",
+          "box": null
+        },
+        {
+          "name": "Kubeflow and Ray",
+          "level": "learning",
+          "note": "Training jobs that need more than one machine.",
+          "box": null
+        },
+        {
+          "name": "NCCL and InfiniBand",
+          "level": "learning",
+          "note": "How GPUs in different servers talk to each other.",
+          "box": null
+        },
+        {
+          "name": "CUDA",
+          "level": "learning",
+          "note": "What the cards are actually doing in there.",
+          "box": null
+        }
+      ]
+    },
+    {
+      "id": "43dcfb33-ca90-5dfe-ade9-fefa69663789",
+      "name": "Models and agents",
+      "area": "ai",
+      "visible": true,
+      "position": 7,
+      "skills": [
+        {
+          "name": "Coding agents",
+          "level": "work",
+          "note": "Every day. This site was built with one.",
+          "box": null
+        },
+        {
+          "name": "LLM tracing",
+          "level": "work",
+          "note": "Prompts, tool calls, tokens, speed and cost, followed in production.",
+          "box": null
+        },
+        {
+          "name": "LangSmith",
+          "level": "work",
+          "note": "",
+          "box": null
+        },
+        {
+          "name": "Langfuse",
+          "level": "work",
+          "note": "",
+          "box": null
+        },
+        {
+          "name": "Datadog LLM Observability",
+          "level": "work",
+          "note": "",
+          "box": null
+        },
+        {
+          "name": "LangChain and LangGraph",
+          "level": "work",
+          "note": "Agents that take more than one step.",
+          "box": null
+        },
+        {
+          "name": "AI agents",
+          "level": "exam",
+          "note": "Finished the five-day intensive from Google and Kaggle.",
+          "box": null
+        },
+        {
+          "name": "MCP servers",
+          "level": "built",
+          "note": "An early one that lets an assistant ask about a cloud bill.",
+          "box": null
+        },
+        {
+          "name": "RAG",
+          "level": "learning",
+          "note": "A model that looks things up before it answers.",
+          "box": null
+        },
+        {
+          "name": "AI for incident triage",
+          "level": "learning",
+          "note": "An agent that reads the alert before I'm awake enough to.",
+          "box": null
+        },
+        {
+          "name": "Fine-tuning",
+          "level": "learning",
+          "note": "Teaching a finished model something new.",
+          "box": null
+        }
+      ]
+    },
+    {
+      "id": "a61d119e-6594-5385-ae3a-b3f24ec1b835",
+      "name": "Fast storage and networks",
+      "area": "low-latency",
+      "visible": true,
+      "position": 8,
+      "skills": [
+        {
+          "name": "RDMA",
+          "level": "work",
+          "note": "Storage over the network, straight into memory.",
+          "box": null
+        },
+        {
+          "name": "NVMe and RAID tuning",
+          "level": "work",
+          "note": "About 20 times the random reads, from the same disks.",
+          "box": null
+        },
+        {
+          "name": "fio",
+          "level": "work",
+          "note": "How I found out the disks were never the problem.",
+          "box": null
+        },
+        {
+          "name": "Jumbo frames",
+          "level": "work",
+          "note": "Test it end to end. There's always one switch nobody told.",
+          "box": "a13b198d-d9a5-47b9-8871-3ce8a75cab7a"
+        },
+        {
+          "name": "LACP bonding",
+          "level": "work",
+          "note": "Two cables that act like one.",
+          "box": "0a5fea99-351f-45fb-8c36-c4f55936162e"
+        },
+        {
+          "name": "Hardware for virtual machines",
+          "level": "work",
+          "note": "Handing a PCIe card straight to a guest.",
+          "box": "0a5fea99-351f-45fb-8c36-c4f55936162e"
+        },
+        {
+          "name": "NTP",
+          "level": "work",
+          "note": "When clocks disagree, the logs start lying.",
+          "box": "0a5fea99-351f-45fb-8c36-c4f55936162e"
+        },
+        {
+          "name": "perf and strace",
+          "level": "work",
+          "note": "Finding out what a process is really waiting for.",
+          "box": "0a5fea99-351f-45fb-8c36-c4f55936162e"
+        },
+        {
+          "name": "vmstat and iostat",
+          "level": "work",
+          "note": "",
+          "box": "0a5fea99-351f-45fb-8c36-c4f55936162e"
+        },
+        {
+          "name": "sysctl tuning",
+          "level": "work",
+          "note": "",
+          "box": null
+        }
+      ]
+    },
+    {
+      "id": "a7741cf2-824d-5a16-a4b8-876afddf1530",
+      "name": "Trading systems",
+      "area": "low-latency",
+      "visible": true,
+      "position": 9,
+      "skills": [
+        {
+          "name": "Order books",
+          "level": "learning",
+          "note": "There's a working one in the labs. Come and race it.",
+          "box": null
+        },
+        {
+          "name": "DPDK and kernel bypass",
+          "level": "learning",
+          "note": "Packets that skip the kernel to save time.",
+          "box": null
+        },
+        {
+          "name": "CPU pinning and NUMA",
+          "level": "learning",
+          "note": "Keeping a thread next to its memory.",
+          "box": null
+        },
+        {
+          "name": "Tail latency",
+          "level": "learning",
+          "note": "The slowest 1% is the part that costs money.",
+          "box": null
+        },
+        {
+          "name": "eBPF",
+          "level": "learning",
+          "note": "Asking the kernel questions while it's running.",
+          "box": null
+        },
+        {
+          "name": "Hugepages",
+          "level": "learning",
+          "note": "Fewer lookups when a program uses a lot of memory.",
+          "box": null
+        },
+        {
+          "name": "SR-IOV",
+          "level": "learning",
+          "note": "One network card that pretends to be many.",
+          "box": null
+        },
+        {
+          "name": "Kernel and driver programming",
+          "level": "learning",
+          "note": "",
+          "box": null
+        }
+      ]
+    },
+    {
+      "id": "f462e7a1-07ef-5812-af55-d9b31e89c27f",
+      "name": "Data centre networks",
+      "area": "networking",
+      "visible": true,
+      "position": 10,
+      "skills": [
+        {
+          "name": "Cisco ACI",
+          "level": "work",
+          "note": "Tenants, contracts, L3Outs. Took the escalations at TAC, then built a fabric at Akamai.",
+          "box": "a13b198d-d9a5-47b9-8871-3ce8a75cab7a"
+        },
+        {
+          "name": "Cisco Nexus",
+          "level": "work",
+          "note": "",
+          "box": "a13b198d-d9a5-47b9-8871-3ce8a75cab7a"
+        },
+        {
+          "name": "VXLAN",
+          "level": "work",
+          "note": "One big network on top of many small ones.",
+          "box": "0a5fea99-351f-45fb-8c36-c4f55936162e"
+        },
+        {
+          "name": "Leaf and spine",
+          "level": "work",
+          "note": "Every server is the same number of hops from every other one.",
+          "box": "0a5fea99-351f-45fb-8c36-c4f55936162e"
+        },
+        {
+          "name": "Nexus Dashboard",
+          "level": "work",
+          "note": "",
+          "box": null
+        },
+        {
+          "name": "Cisco IOS-XE",
+          "level": "work",
+          "note": "Audited by a script, control by control.",
+          "box": "6d8e08d5-fcd5-48b5-9830-6b0ae550df2f"
+        },
+        {
+          "name": "Cisco NX-OS",
+          "level": "work",
+          "note": "Same script, different dialect.",
+          "box": "6d8e08d5-fcd5-48b5-9830-6b0ae550df2f"
+        },
+        {
+          "name": "Catalyst switches",
+          "level": "work",
+          "note": "",
+          "box": null
+        },
+        {
+          "name": "ISR and ASR routers",
+          "level": "work",
+          "note": "",
+          "box": null
+        },
+        {
+          "name": "Arista EOS and EVE-NG",
+          "level": "learning",
+          "note": "A rack of pretend switches to practise on.",
+          "box": null
+        }
+      ]
+    },
+    {
+      "id": "b261656d-c65b-5977-ad68-ea3c328d8406",
+      "name": "Routing and edge",
+      "area": "networking",
+      "visible": true,
+      "position": 11,
+      "skills": [
+        {
+          "name": "BGP",
+          "level": "work",
+          "note": "How the internet agrees on where you are.",
+          "box": null
+        },
+        {
+          "name": "OSPF",
+          "level": "work",
+          "note": "",
+          "box": null
+        },
+        {
+          "name": "SD-WAN",
+          "level": "work",
+          "note": "",
+          "box": null
+        },
+        {
+          "name": "Cisco Meraki",
+          "level": "work",
+          "note": "",
+          "box": "f5115cfe-bc4f-4ce7-a774-517365e6c301"
+        },
+        {
+          "name": "DNS",
+          "level": "work",
+          "note": "It's always DNS. I ran the servers, so I'm allowed to say it.",
+          "box": "0a5fea99-351f-45fb-8c36-c4f55936162e"
+        },
+        {
+          "name": "Load balancing",
+          "level": "work",
+          "note": "",
+          "box": null
+        },
+        {
+          "name": "NetScaler",
+          "level": "work",
+          "note": "",
+          "box": null
+        },
+        {
+          "name": "Cloudflare",
+          "level": "work",
+          "note": "The front door. Everything else sits behind it.",
+          "box": null
+        },
+        {
+          "name": "Calico",
+          "level": "work",
+          "note": "Networking between the pods, and the rules for who may talk to whom.",
+          "box": null
+        },
+        {
+          "name": "Nginx",
+          "level": "work",
+          "note": "",
+          "box": null
+        },
+        {
+          "name": "Kong",
+          "level": "work",
+          "note": "",
+          "box": null
+        },
+        {
+          "name": "Traefik",
+          "level": "work",
+          "note": "",
+          "box": null
+        },
+        {
+          "name": "Juniper vSRX",
+          "level": "work",
+          "note": "",
+          "box": "0a5fea99-351f-45fb-8c36-c4f55936162e"
+        },
+        {
+          "name": "Wireshark",
+          "level": "work",
+          "note": "Packets don't argue.",
+          "box": "a13b198d-d9a5-47b9-8871-3ce8a75cab7a"
+        },
+        {
+          "name": "Network automation",
+          "level": "work",
+          "note": "Netmiko and Paramiko, so I don't log in to every switch myself.",
+          "box": null
+        }
+      ]
+    },
+    {
+      "id": "cd4da0fd-2d66-5776-a50d-ef37d34cd23d",
+      "name": "Hardening and audits",
+      "area": "security",
+      "visible": true,
+      "position": 12,
+      "skills": [
+        {
+          "name": "CIS Benchmarks",
+          "level": "work",
+          "note": "45 controls checked by Python, with evidence for the auditor.",
+          "box": "6d8e08d5-fcd5-48b5-9830-6b0ae550df2f"
+        },
+        {
+          "name": "Security scans in the pipeline",
+          "level": "work",
+          "note": "SAST and DAST, before anything ships.",
+          "box": null
+        },
+        {
+          "name": "Vulnerability remediation",
+          "level": "work",
+          "note": "Find it, fix it, then prove it's fixed.",
+          "box": null
+        },
+        {
+          "name": "Image hardening",
+          "level": "work",
+          "note": "The less there is in an image, the less there is to patch.",
+          "box": null
+        },
+        {
+          "name": "Trivy",
+          "level": "work",
+          "note": "",
+          "box": null
+        },
+        {
+          "name": "SonarQube",
+          "level": "work",
+          "note": "",
+          "box": null
+        },
+        {
+          "name": "Policy as code",
+          "level": "work",
+          "note": "OPA and Sentinel: a rule that checks itself.",
+          "box": null
+        },
+        {
+          "name": "Certificates and TLS",
+          "level": "work",
+          "note": "Rotate them early. There's a drill about the other way.",
+          "box": "0a5fea99-351f-45fb-8c36-c4f55936162e"
+        },
+        {
+          "name": "Signed images and SBOMs",
+          "level": "exam",
+          "note": "CKS. Knowing what's in an image, and that nobody swapped it.",
+          "box": null
+        },
+        {
+          "name": "Vault",
+          "level": "learning",
+          "note": "Secrets that expire by themselves.",
+          "box": null
+        },
+        {
+          "name": "External Secrets",
+          "level": "learning",
+          "note": "",
+          "box": null
+        },
+        {
+          "name": "GitHub OIDC",
+          "level": "learning",
+          "note": "Pipelines that reach the cloud without a stored password.",
+          "box": null
+        }
+      ]
+    },
+    {
+      "id": "583c6a07-a453-50c3-ae4c-24c7a15310c9",
+      "name": "Kubernetes security",
+      "area": "security",
+      "visible": true,
+      "position": 13,
+      "skills": [
+        {
+          "name": "RBAC",
+          "level": "exam",
+          "note": "CKS. Who can do what, and nothing more than that.",
+          "box": null
+        },
+        {
+          "name": "Network policies",
+          "level": "exam",
+          "note": "CKS. Pods that only talk to the pods they need.",
+          "box": null
+        },
+        {
+          "name": "Pod Security Standards",
+          "level": "exam",
+          "note": "CKS.",
+          "box": null
+        },
+        {
+          "name": "AppArmor and seccomp",
+          "level": "exam",
+          "note": "CKS. Telling the kernel what a container may never do.",
+          "box": null
+        },
+        {
+          "name": "Falco",
+          "level": "exam",
+          "note": "CKS. An alarm for when a container starts acting strange.",
+          "box": null
+        },
+        {
+          "name": "Audit logs",
+          "level": "exam",
+          "note": "CKS. Who changed it, and when.",
+          "box": null
+        }
+      ]
+    },
+    {
+      "id": "5001cdab-c3f1-5183-aee0-ab3e75fc519f",
+      "name": "Firewalls and access",
+      "area": "security",
+      "visible": true,
+      "position": 14,
+      "skills": [
+        {
+          "name": "Cisco ASA",
+          "level": "work",
+          "note": "The office firewall at my first job.",
+          "box": "f5115cfe-bc4f-4ce7-a774-517365e6c301"
+        },
+        {
+          "name": "Check Point",
+          "level": "work",
+          "note": "",
+          "box": null
+        },
+        {
+          "name": "FortiGate",
+          "level": "work",
+          "note": "",
+          "box": null
+        },
+        {
+          "name": "Cisco ISE",
+          "level": "work",
+          "note": "",
+          "box": null
+        },
+        {
+          "name": "Micro-segmentation",
+          "level": "work",
+          "note": "",
+          "box": null
+        },
+        {
+          "name": "Web application firewalls",
+          "level": "work",
+          "note": "",
+          "box": null
+        },
+        {
+          "name": "SentinelOne",
+          "level": "work",
+          "note": "",
+          "box": null
+        },
+        {
+          "name": "Rapid7",
+          "level": "work",
+          "note": "",
+          "box": null
+        }
+      ]
+    },
+    {
+      "id": "e28c1ff1-a7aa-5eb2-a55f-faa5b18b163c",
+      "name": "Metrics, logs and traces",
+      "area": "observability",
+      "visible": true,
+      "position": 15,
+      "skills": [
+        {
+          "name": "OpenTelemetry",
+          "level": "work",
+          "note": "One way to send metrics, logs and traces, whatever is at the other end.",
+          "box": "0a5fea99-351f-45fb-8c36-c4f55936162e"
+        },
+        {
+          "name": "Prometheus",
+          "level": "work",
+          "note": "",
+          "box": "0a5fea99-351f-45fb-8c36-c4f55936162e"
+        },
+        {
+          "name": "Alertmanager",
+          "level": "work",
+          "note": "Fewer pages, and each one means something.",
+          "box": "0a5fea99-351f-45fb-8c36-c4f55936162e"
+        },
+        {
+          "name": "Grafana",
+          "level": "work",
+          "note": "Somewhere to look first.",
+          "box": "0a5fea99-351f-45fb-8c36-c4f55936162e"
+        },
+        {
+          "name": "Loki",
+          "level": "work",
+          "note": "",
+          "box": "0a5fea99-351f-45fb-8c36-c4f55936162e"
+        },
+        {
+          "name": "VictoriaMetrics",
+          "level": "work",
+          "note": "",
+          "box": "0a5fea99-351f-45fb-8c36-c4f55936162e"
+        },
+        {
+          "name": "ELK",
+          "level": "work",
+          "note": "",
+          "box": null
+        },
+        {
+          "name": "Datadog",
+          "level": "work",
+          "note": "",
+          "box": null
+        },
+        {
+          "name": "SigNoz",
+          "level": "work",
+          "note": "",
+          "box": null
+        },
+        {
+          "name": "LogicMonitor",
+          "level": "work",
+          "note": "",
+          "box": null
+        },
+        {
+          "name": "ExtraHop",
+          "level": "work",
+          "note": "",
+          "box": null
+        },
+        {
+          "name": "InfluxDB",
+          "level": "work",
+          "note": "",
+          "box": "0a5fea99-351f-45fb-8c36-c4f55936162e"
+        },
+        {
+          "name": "SNMP and syslog",
+          "level": "work",
+          "note": "Old, boring, and still how most hardware tells you it's ill.",
+          "box": "0a5fea99-351f-45fb-8c36-c4f55936162e"
+        },
+        {
+          "name": "SolarWinds",
+          "level": "work",
+          "note": "Kept an eye on everything at my first job.",
+          "box": "f5115cfe-bc4f-4ce7-a774-517365e6c301"
+        },
+        {
+          "name": "Nagios and Zabbix",
+          "level": "work",
+          "note": "",
+          "box": null
+        }
+      ]
+    },
+    {
+      "id": "0b23b967-1957-53c9-a974-56884b46a91e",
+      "name": "When it breaks",
+      "area": "observability",
+      "visible": true,
+      "position": 16,
+      "skills": [
+        {
+          "name": "On-call",
+          "level": "work",
+          "note": "Four years as the first one called.",
+          "box": "0a5fea99-351f-45fb-8c36-c4f55936162e"
+        },
+        {
+          "name": "Incident response",
+          "level": "work",
+          "note": "Get it working first. Find out why second.",
+          "box": "6d8e08d5-fcd5-48b5-9830-6b0ae550df2f"
+        },
+        {
+          "name": "Root cause analysis",
+          "level": "work",
+          "note": "Written down, so we only have to learn it once.",
+          "box": "6d8e08d5-fcd5-48b5-9830-6b0ae550df2f"
+        },
+        {
+          "name": "Customer escalations",
+          "level": "work",
+          "note": "Talking to someone whose data centre is down is a skill of its own.",
+          "box": "a13b198d-d9a5-47b9-8871-3ce8a75cab7a"
+        },
+        {
+          "name": "Training new hires",
+          "level": "work",
+          "note": "",
+          "box": "a13b198d-d9a5-47b9-8871-3ce8a75cab7a"
+        },
+        {
+          "name": "Self-healing automation",
+          "level": "work",
+          "note": "The machine fixes itself and leaves a note.",
+          "box": "0a5fea99-351f-45fb-8c36-c4f55936162e"
+        },
+        {
+          "name": "Cutting costs",
+          "level": "work",
+          "note": "About $60K a month: one vendor left, one contract renegotiated.",
+          "box": "0a5fea99-351f-45fb-8c36-c4f55936162e"
+        }
+      ]
+    }
+  ],
+  "education": [
+    {
+      "id": "402402dc-cc8d-4829-9589-86fcb334c244",
+      "degree": "Master of Computer Applications (MCA)",
+      "school": "Management Education & Research Institute, GGSIPU",
+      "location": "New Delhi",
+      "finished": 2018,
+      "visible": true
+    },
+    {
+      "id": "a1729374-314d-4cd2-a911-31a85ac466d2",
+      "degree": "Bachelor of Computer Applications (BCA)",
+      "school": "Vivekananda Institute of Professional Studies, GGSIPU",
+      "location": "New Delhi",
+      "finished": 2016,
+      "visible": true
+    }
+  ],
+  "posts": [
+    {
+      "id": "9ef0fbfd-f1e4-5a69-a539-643e0d8cfd86",
+      "slug": "one-pod-eight-gpus",
+      "kind": "article",
+      "area": "ai",
+      "title": "One pod, eight GPUs, and time-slicing says no",
+      "summary": "You turned on GPU sharing for the small jobs. Now the big job that needs a whole server won't start. Here's why, and how to have both.",
+      "body": "Time-slicing lets several pods share one GPU. It's great for notebooks and small jobs that would otherwise sit on a whole card and use 5% of it.\n\nThen somebody needs all eight cards in a server for one training job, and the pod won't start. The node looks empty. `kubectl describe node` says there's plenty.\n\nBoth sides have a point, so here's the part that matters.\n\n## It doesn't cut the card up, it just counts higher\n\nThis is a normal config for NVIDIA's device plugin:\n\n```yaml\nversion: v1\nsharing:\n  timeSlicing:\n    failRequestsGreaterThanOne: true\n    resources:\n      - name: nvidia.com/gpu\n        replicas: 4\n```\n\nA server with 8 GPUs now tells Kubernetes it has 32. That's all that happened. The scheduler has no idea that four of those are the same piece of hardware.\n\n## Two ways it goes wrong\n\nIt depends on that one line, `failRequestsGreaterThanOne`.\n\n**Set to true**, the plugin refuses anything above 1. The scheduler is happy (you want 8, it can see 32), the pod lands on the node, and the kubelet turns it away at the door:\n\n```text\nWarning  UnexpectedAdmissionError  kubelet  Allocate failed\ndue to rpc error: code = Unknown desc = request for\n'nvidia.com/gpu: 8' too large: maximum request size for\nshared resources is 1, which is unexpected\n```\n\nIt won't retry on its own either. You fix the request, delete the pod and create it again.\n\n**Set to false** (the default) it starts, and that's worse. You asked for 8 and you got 8 shares. Nothing promises they come from eight different cards, or that you get more compute than somebody who asked for 1. You just have a slow training job and no error to search for.\n\n## What I'd do instead\n\nDon't mix the two kinds of work on one server.\n\n- **Servers for big jobs:** no sharing. One `nvidia.com/gpu` is one card, and 8 means 8.\n- **Servers for small jobs:** sharing on, and every pod asks for 1.\n\nYou can keep both configs in one ConfigMap and pick one per server with a label:\n\n```bash\nkubectl label node gpu-03 nvidia.com/device-plugin.config=shared\n```\n\nOn the shared ones, add `renameByDefault: true` too. The GPUs then show up as `nvidia.com/gpu.shared`, so nobody asks for a slice thinking it's a card.\n\n## Before you turn it on\n\nTime-slicing shares time. It doesn't share memory fairly. There's no limit per pod, so one greedy notebook can still use up the card's memory and take its neighbours down with it. If you need real walls between people, look at MIG, on the cards that have it.\n\nAnd check what the scheduler believes after every change:\n\n```bash\nkubectl describe node gpu-03 | grep -A 8 Capacity\n```\n\nThe rules above are from [NVIDIA's device plugin docs](https://github.com/NVIDIA/k8s-device-plugin#with-cuda-time-slicing). If you want to know how many cards your model needs in the first place, there's [a calculator for that](/labs/will-it-fit/) in the labs.",
+      "tags": [
+        "GPU",
+        "Kubernetes",
+        "NVIDIA"
+      ],
+      "series": "GPU notes",
+      "cover": "",
+      "status": "draft",
+      "published_at": null,
+      "updated_at": "2026-12-28T09:00:00.000Z"
+    },
+    {
+      "id": "ef839c9b-2d25-58a2-a309-950abcb42d98",
+      "slug": "first-ten-minutes-of-an-incident",
+      "kind": "cheatsheet",
+      "area": "observability",
+      "title": "The first ten minutes of an incident",
+      "summary": "One page for when everything is on fire and your brain has left the room.",
+      "body": "What I took away from incident training, in my own words. PagerDuty has [the long version](https://response.pagerduty.com/), free.\n\n## Step zero\n\nDon't panic. Say out loud that this is an incident and who's in charge. If nobody is, it's you.\n\n## Then go round in circles\n\nSize up → stabilise → update → verify, and again until it's over.\n\n| Step | Ask | Do |\n| --- | --- | --- |\n| **Size up** | What's broken, for whom, since when? What changed? | Write it where everyone can see it |\n| **Stabilise** | What stops the damage fastest? | Roll back, fail over, switch it off. The cause can wait |\n| **Update** | Who needs to know? | Tell them every 20 to 30 minutes, even when there's nothing new |\n| **Verify** | How do we know it worked? | Check it the way a user would |\n\n## Who does what\n\n- **The one in charge** decides and hands out work, and keeps their hands off the keyboard.\n- **The ones fixing it** get one task each, with a time limit.\n- **One person writes** down times and decisions. You'll be glad tomorrow.\n- **One person talks** to everybody outside, so the rest don't have to.\n\n## Sentences that work\n\n> \"Priya, can you check the database and come back to me in ten minutes?\"\n\nA name and a time. Ask the whole room and everyone thinks somebody else is on it.\n\n> \"I want to fail over. Any strong objections?\"\n\nA lot quicker than waiting for everybody to agree.\n\n> \"I don't know yet. Next update at 14:30.\"\n\nPerfectly good update.\n\n## Afterwards\n\nWrite it up in the next day or two, while people still remember. Ask what and how. Leave out who.\n\nWant to practise with nothing at stake? [The pager is over here](/labs/on-call/).",
+      "tags": [
+        "On-call",
+        "Incidents"
+      ],
+      "series": "",
+      "cover": "",
+      "status": "draft",
+      "published_at": null,
+      "updated_at": "2026-12-28T09:00:00.000Z"
+    },
+    {
+      "id": "f6945bc3-8c7d-5fe7-a139-4a95301a9dd2",
+      "slug": "is-jumbo-framing-really-on",
+      "kind": "note",
+      "area": "networking",
+      "title": "Is jumbo framing really on?",
+      "summary": "Everyone says yes. One ping knows for sure.",
+      "body": "You set MTU 9000 on the servers, the switch team says it's on their side too, and the storage is still slow. Ask the network itself:\n\n```bash\nping -M do -s 8972 10.2.0.2\n```\n\n- `-M do` means don't chop the packet up on the way.\n- `8972` is 9000 minus 20 bytes of IP header and 8 of ICMP.\n\nIf it's really on, end to end:\n\n```text\n8980 bytes from 10.2.0.2: icmp_seq=1 ttl=63 time=0.186 ms\n```\n\nIf a router on the way is still on 1500, it tells you, and its address is right there in the answer:\n\n```text\nFrom 10.1.0.1 icmp_seq=1 Frag needed and DF set (mtu = 1500)\n```\n\nIf you get **nothing at all**, suspect a switch. Switches don't send complaints back, they just drop what's too big. Then halve the path and try again until you've found it.\n\nTest in both directions. And do it before you install something that depends on it, because after that everything looks like a storage problem.\n\nThere's a drill about this in the labs, if you'd like to [find one yourself](/labs/on-call/small-packets-only/).",
+      "tags": [
+        "Networking",
+        "MTU"
+      ],
+      "series": "",
+      "cover": "",
+      "status": "draft",
+      "published_at": null,
+      "updated_at": "2026-12-28T09:00:00.000Z"
+    },
+    {
+      "id": "86fd1168-6288-53c2-a857-8ecae0ff05cf",
+      "slug": "auditing-a-cisco-switch",
+      "kind": "article",
+      "area": "security",
+      "title": "Auditing a Cisco switch, one check at a time",
+      "summary": "The CIS Benchmark is a very long PDF. Every line in it can be twenty lines of Python instead. Here's one, start to finish.",
+      "body": "The CIS Benchmark tells you how a Cisco device should be configured. You can work through it by hand, device by device, with a spreadsheet. By the time you finish, somebody has changed the first switch again.\n\nSo at work I wrote a tool for it: 45 controls, IOS-XE and NX-OS, with a report at the end. I can't show you that one. But every check in it has the same shape, so here's a single one, written fresh for this post.\n\n## The control\n\nRemote logins to a switch should only work from the management network. On IOS that's an access list on every `line vty`:\n\n```text\nline vty 0 4\n access-class MGMT in\n transport input ssh\n```\n\nWhat people forget is the second block. Many switches have `line vty 5 15` as well, and it needs the same line.\n\n## The check\n\n```python\nimport re\nfrom dataclasses import dataclass\n\n\n@dataclass\nclass Result:\n    control: str\n    passed: bool\n    evidence: str\n\n\ndef vty_has_acl(config: str) -> Result:\n    \"\"\"Remote logins must only be possible from the management network.\"\"\"\n    name = \"VTY lines are limited by an access list\"\n    blocks = re.findall(r\"^line vty .*?(?=^\\S|\\Z)\", config, re.M | re.S)\n    if not blocks:\n        return Result(name, False, \"no 'line vty' found in the config\")\n    open_lines = [b.splitlines()[0] for b in blocks if \"access-class\" not in b]\n    if open_lines:\n        return Result(name, False, \"open to everyone: \" + \", \".join(open_lines))\n    return Result(name, True, \"\\n\".join(b.rstrip() for b in blocks))\n```\n\nGive it a config with the second block forgotten and it says:\n\n```text\nFAIL - VTY lines are limited by an access list\nopen to everyone: line vty 5 15\n```\n\n## Three things that took me longer than the regex\n\n**Keep the evidence.** An auditor doesn't want to hear \"it passed\". They want to see the lines that made it pass, from which device, on which day. Return them with the result, always.\n\n**Not finding something is a fail.** If the config came back empty because the login timed out, a lazy check says \"no problems found\". That's the worst answer it can give.\n\n**Read only.** The tool logs in with an account that can run `show running-config` and nothing else. If a script can't change the switch, a bug in it can't either.\n\nTo collect the configs I use [Netmiko](https://github.com/ktbyers/netmiko). It's a few lines per device, and it already knows how to talk to both IOS-XE and NX-OS.\n\nDo ten checks like this and you've stopped doing audits. You just run it every Monday and read what changed.",
+      "tags": [
+        "Python",
+        "CIS Benchmark",
+        "Cisco"
+      ],
+      "series": "",
+      "cover": "",
+      "status": "draft",
+      "published_at": null,
+      "updated_at": "2026-12-28T09:00:00.000Z"
+    },
+    {
+      "id": "39d494d9-b9b0-5d9f-a214-e3f6142f1804",
+      "slug": "fast-nvme-looks-slow-in-fio",
+      "kind": "article",
+      "area": "low-latency",
+      "title": "Why fast NVMe looks slow in fio",
+      "summary": "New drives, disappointing numbers. Before you open a case with the vendor, look at how you're asking the question.",
+      "body": "New servers, NVMe drives behind a RAID controller, and the random read test comes back looking like a disk from ten years ago.\n\nMostly the drives are fine. You asked them one question at a time.\n\n## Queue depth, or how many questions at once\n\n`--iodepth=1` means: send one read, wait for the answer, send the next one. In between, the drive has nothing to do.\n\nThis is the same disk on a small cloud machine. Same test, one number changed:\n\n| iodepth | reads per second | average wait | slowest 1% |\n| --- | --- | --- | --- |\n| 1 | 19,600 | 36 µs | 136 µs |\n| 32 | 191,800 | 165 µs | 444 µs |\n\nEach read got slower, and it still did ten times the work, because 32 of them were on the way at any moment.\n\nThere's a sum behind it that's worth remembering:\n\n```text\nreads per second = reads in flight ÷ time per read\n32 ÷ 0.000165 s  = about 194,000\n```\n\nIf your own numbers are nowhere near that sum, something other than the drive is the limit.\n\n## The test I run\n\n```bash\nfio --name=qd32 --filename=/mnt/test/t.bin --size=2G \\\n  --rw=randread --bs=4k --direct=1 \\\n  --ioengine=libaio --iodepth=32 \\\n  --runtime=15 --time_based --group_reporting\n```\n\nTwo things to get right, or the result means nothing:\n\n- **`--direct=1`.** Without it you're measuring your RAM.\n- **`--ioengine=libaio`** (or `io_uring`). With a synchronous engine, fio quietly ignores `iodepth` and you're back to one question at a time.\n\nPoint it at a test file, never at a disk with something on it.\n\n## Then the RAID controller\n\nA lot of controller defaults still assume spinning disks. The order I'd check them in:\n\n1. **Read-ahead: off.** It fetches the next blocks for you. With random reads there is no next block, so it's work for nothing.\n2. **Cache: write-through, direct I/O.** For SSDs, Broadcom's fast path needs exactly these settings, and leaving either one out switches it off.\n3. **Strip size.** A small read that crosses two strips turns into two reads.\n4. **Which CPU the card is plugged into.** On a two-socket server, half your threads may be going the long way round.\n\nI've seen this list make a difference of about 20 times the random reads. Same disks the whole time.\n\n## Why anyone cares\n\nTraining jobs read their data in small random pieces, all day. If storage can't keep up, you have some very expensive cards waiting for a file.",
+      "tags": [
+        "Storage",
+        "NVMe",
+        "fio"
+      ],
+      "series": "GPU notes",
+      "cover": "",
+      "status": "draft",
+      "published_at": null,
+      "updated_at": "2026-12-28T09:00:00.000Z"
+    },
+    {
+      "id": "1e195879-77ac-58dc-a2c9-150f976efda6",
+      "slug": "an-order-book-in-plain-words",
+      "kind": "article",
+      "area": "low-latency",
+      "title": "An order book in plain words",
+      "summary": "Study notes from an infrastructure person looking at trading systems from the outside. L-plate on.",
+      "body": "I don't work in trading. I'm learning how these systems work because they care about the same things I do (queues, waiting, the slowest 1%), just a thousand times more. So read this as study notes, and [tell me](/ask/) if I got something wrong.\n\n## Two queues\n\nAn order book is everyone who wants to buy something and everyone who wants to sell it. Buyers say the most they'll pay. Sellers say the least they'll take.\n\n```text\nsell   100.03   200, 150\nsell   100.02   300\n--------------------------\nbuy    100.01   500, 100\nbuy    100.00   250\n```\n\nThe best buy price (100.01) is the bid. The best sell price (100.02) is the ask. The gap between them is the spread. While there's a gap, nothing happens. Everybody waits.\n\n## Three things you can send\n\n- **Limit order:** buy 100, but never above 100.01. If nobody sells at that price, it joins the queue.\n- **Market order:** buy 100 now, I don't care about the price. It eats from the front of the cheapest queue until it's full.\n- **Cancel:** never mind. Tutorials skip this one, and it's the one that ruins a simple design, because the order can be anywhere in the queue.\n\n## Why a microsecond is worth money\n\nSame price, first come, first served. If five hundred people are ahead of you at 100.01, five hundred people get to trade before you do.\n\nSo when the price moves, everybody rushes to the new queue. Arrive a millionth of a second late and you're standing at the back of it.\n\n## What that does to the code\n\nThe lab on this site has two versions.\n\nThe **simple one** keeps a sorted list and searches it. Easy to read, easy to trust, and slower with every order that joins.\n\nThe **fast one** has a drawer for each price, with the queue inside it. An order remembers its own place, so adding and cancelling take the same few steps whether the book holds ten orders or a hundred thousand. All the memory is set aside before the first order arrives.\n\nThey get the same orders and have to produce the same trades. That's how I trust the fast one: 60,000 random orders, compared step by step with the simple one.\n\n[Race them on your own machine](/labs/order-book/). Don't stop at the middle number, look at the slowest 1%. That's the one people lose money on.\n\n## Next on my list\n\nKeeping a thread on one CPU and next to its memory, then packets that skip the kernel. I'll write those up when I can explain them in plain words too.",
+      "tags": [
+        "Order book",
+        "HFT"
+      ],
+      "series": "Learning low latency",
+      "cover": "",
+      "status": "draft",
+      "published_at": null,
+      "updated_at": "2026-12-28T09:00:00.000Z"
+    },
+    {
+      "id": "6c81a66f-7d5d-5203-a4b0-90da7ac746e9",
+      "slug": "kubectl-the-ones-i-type",
+      "kind": "cheatsheet",
+      "area": "infrastructure",
+      "title": "kubectl, the ones I actually type",
+      "summary": "There are hundreds. These are the ones that find the problem.",
+      "body": "## What's wrong?\n\n```bash\n# everything that isn't running or finished\nkubectl get pods -A | grep -vE 'Running|Completed'\n\n# what the cluster has been complaining about, newest last\nkubectl get events -A --sort-by=.lastTimestamp | tail -20\n\n# the whole story of one pod. Read the end first\nkubectl describe pod <pod>\n```\n\n## It keeps restarting\n\n```bash\n# the logs from just before it died\nkubectl logs <pod> --previous\n\n# why it died. OOMKilled means memory\nkubectl get pod <pod> -o jsonpath='{.status.containerStatuses[*].lastState.terminated.reason}'\n\n# who's using the memory right now\nkubectl top pod --containers --sort-by=memory\n```\n\n## Look inside\n\n```bash\nkubectl exec -it <pod> -- sh\n\n# the image has no shell? bring your own\nkubectl debug -it <pod> --image=busybox --target=<container>\n\n# open a port on your laptop\nkubectl port-forward svc/web 8080:80\n```\n\n## Undo\n\n```bash\nkubectl rollout undo deployment/web\nkubectl rollout status deployment/web\n\n# restart everything, one pod at a time\nkubectl rollout restart deployment/web\n```\n\n## Before you change something\n\n```bash\n# what would this file change?\nkubectl diff -f web.yaml\n\n# am I even allowed to?\nkubectl auth can-i delete pods -n prod\n\n# which cluster is this, again?\nkubectl config current-context\n```\n\nThat last one is the most important command on this page.\n\n## Take a server out for repairs\n\n```bash\nkubectl drain <node> --ignore-daemonsets --delete-emptydir-data\nkubectl uncordon <node>\n```",
+      "tags": [
+        "Kubernetes",
+        "kubectl"
+      ],
+      "series": "",
+      "cover": "",
+      "status": "draft",
+      "published_at": null,
+      "updated_at": "2026-12-28T09:00:00.000Z"
+    },
+    {
+      "id": "8b3eb9ed-fad6-50c0-aec0-e29c65197d06",
+      "slug": "the-default-that-deletes-your-data",
+      "kind": "article",
+      "area": "infrastructure",
+      "title": "The Kubernetes default that deletes your data",
+      "summary": "Delete a claim and the disk behind it goes too. Nobody asks if you're sure. Two commands to find out if that's you.",
+      "body": "On most clusters, deleting a PersistentVolumeClaim also deletes the disk behind it. The real one, with your data on it. There's no \"are you sure\".\n\nDeleting the namespace counts too, because the claims are inside it.\n\n## Is that you?\n\n```bash\nkubectl get storageclass\nkubectl get pv\n```\n\nLook for the `RECLAIMPOLICY` column. If a storage class doesn't say anything, Kubernetes picks `Delete`, and every volume made from it gets the same.\n\n## Save the volumes you already have\n\n```bash\nkubectl patch pv <name> \\\n  -p '{\"spec\":{\"persistentVolumeReclaimPolicy\":\"Retain\"}}'\n```\n\nTakes a second, nothing restarts. Do the databases first.\n\n## Then make it the normal thing\n\nYou can't change the policy on an existing storage class, so make a second one. This is for EBS, only the top half changes for other storage:\n\n```yaml\napiVersion: storage.k8s.io/v1\nkind: StorageClass\nmetadata:\n  name: gp3-keep\nprovisioner: ebs.csi.aws.com\nparameters:\n  type: gp3\nreclaimPolicy: Retain\nvolumeBindingMode: WaitForFirstConsumer\n```\n\nChanging the class only helps new volumes. The old ones still need the patch.\n\n## Somebody deleted the claim already\n\nWith `Retain`, the volume is still there and says `Released`. A new claim won't attach to it yet, because it remembers the old one. Make it forget:\n\n```bash\nkubectl patch pv <name> --type json \\\n  -p '[{\"op\":\"remove\",\"path\":\"/spec/claimRef\"}]'\n```\n\nThen create a claim with `volumeName: <name>` in its spec, and your data is back.\n\nWith `Delete`, hope you have a snapshot.\n\n## Where Delete is fine\n\nTest clusters, caches, CI runners. Anything you can build again. If you keep everything, you'll also pay for disks nobody remembers, so have a look now and then:\n\n```bash\nkubectl get pv | grep Released\n```\n\nAnd `Retain` isn't a backup. It protects you from a delete, and from nothing else.",
+      "tags": [
+        "Kubernetes",
+        "Storage"
+      ],
+      "series": "",
+      "cover": "",
+      "status": "draft",
+      "published_at": null,
+      "updated_at": "2026-12-28T09:00:00.000Z"
+    },
+    {
+      "id": "e2c732af-bd9b-4717-9969-8b50b13d38cc",
+      "slug": "eks-pod-stuck-in-pending",
+      "kind": "article",
+      "area": "infrastructure",
+      "title": "Pod stuck in Pending? Ask the scheduler",
+      "summary": "The scheduler already told you why. It's at the bottom of one command, and most people scroll past it.",
+      "body": "`Pending` means one thing: no node was good enough for this pod. It hasn't started, so there are no logs to read. Don't look for them.\n\nThe scheduler wrote down why, though:\n\n```bash\nkubectl describe pod <pod> -n <namespace>\n```\n\nGo to the very bottom, under Events:\n\n```text\n0/6 nodes are available: 3 Insufficient cpu, 2 node(s) had\nuntolerated taint {dedicated: gpu}, 1 node(s) didn't match\nPod's node affinity/selector.\n```\n\n3 + 2 + 1 = 6. Every node is in that line with its excuse. Now you know which part below to read.\n\n## Insufficient cpu (or memory)\n\nThe scheduler adds up what pods **request**. It doesn't care what they use. A node at 15% CPU can be completely full.\n\n```bash\nkubectl describe node <node> | grep -A 8 \"Allocated resources\"\n```\n\nRequests way higher than real usage → lower them. Requests are honest → you need another node, and the next question is why you didn't get one.\n\n## The autoscaler did nothing\n\nUsually one of these:\n\n- The node group is already at its maximum.\n- The pod wants more than your biggest allowed instance has.\n- The pod needs a label, or has to tolerate a taint, that no node group offers. A new node wouldn't help, so it doesn't make one.\n\nCluster Autoscaler and Karpenter both say why they skipped a pod, in its events and in their own logs.\n\n## Taints and labels\n\nA taint keeps pods out unless they tolerate it. A selector only lets a pod go to nodes with the right label. Put the two next to each other:\n\n```bash\nkubectl get nodes --show-labels\nkubectl get nodes -o custom-columns=NAME:.metadata.name,TAINTS:.spec.taints\n```\n\nClassic one: the label was on the old node group, and nobody added it to the new one.\n\n## The disk is in another zone\n\nAn EBS volume lives in one availability zone and can't leave. The event says `volume node affinity conflict`. If the only free node is in a different zone, your pod waits forever.\n\nFor new volumes, `volumeBindingMode: WaitForFirstConsumer` on the storage class fixes the order: pod picks a node first, then the disk gets created next to it.\n\n## Wait, it says ContainerCreating\n\nThen it isn't Pending. The scheduler did its job and the node is struggling. On EKS I'd look at the network plugin first. If the subnet has run out of addresses, the event says it failed to assign an IP to the container, and more nodes in the same subnet won't change that.",
+      "tags": [
+        "Kubernetes",
+        "EKS"
+      ],
+      "series": "",
+      "cover": "",
+      "status": "draft",
+      "published_at": null,
+      "updated_at": "2026-12-28T09:00:00.000Z"
+    },
+    {
+      "id": "dd64ac59-820f-4cbd-8678-b3751220a526",
+      "slug": "terraform-state-lock",
+      "kind": "article",
+      "area": "infrastructure",
+      "title": "Before you type terraform force-unlock",
+      "summary": "That lock might be the only thing between you and two applies at once. One minute of checking first.",
+      "body": "You run a plan and get this:\n\n```text\nError: Error acquiring the state lock\n\nLock Info:\n  ID:        5f1c...\n  Path:      my-bucket/prod/network.tfstate\n  Operation: OperationTypeApply\n  Who:       runner@ci-7f9c\n  Created:   2026-01-12 09:14:22 UTC\n```\n\nThe internet will tell you to run `terraform force-unlock`. It works. It also removes the only thing stopping two applies from writing over each other, so read the error first. Everything you need is in it.\n\n## Who has it?\n\n`Who` and `Created`. A person or a pipeline? Five minutes ago or yesterday?\n\nIf it's a person, ask them. A big apply on a database can look dead for twenty minutes and still be working.\n\n## Is it really dead?\n\nA pipeline job that says \"cancelled\" isn't always a process that stopped. Look at the job, and at the machine it ran on if you can.\n\n## What was it doing?\n\n- `OperationTypePlan` → relax. A plan doesn't change anything out there.\n- `OperationTypeApply` → careful. Some things may exist now that the state has never heard of.\n\n## Can you go back?\n\nIf the state is in S3, check that versioning is on and write down the current version:\n\n```bash\naws s3api list-object-versions \\\n  --bucket my-bucket --prefix prod/network.tfstate --max-items 3\n```\n\n## Now unlock\n\n```bash\nterraform force-unlock 5f1c...\nterraform plan\n```\n\nUse the ID from the error. If somebody else took the lock in the meantime, the ID won't match and Terraform says no, which is exactly what you want.\n\nThen read that plan slowly. If it wants to create something that already exists, the dead apply made it and never wrote it down. Bring it in with `terraform import`. Please don't just apply and see.",
+      "tags": [
+        "Terraform",
+        "AWS"
+      ],
+      "series": "",
+      "cover": "",
+      "status": "draft",
+      "published_at": null,
+      "updated_at": "2026-12-28T09:00:00.000Z"
+    },
+    {
+      "id": "2ef2fd93-cd0d-5166-aec7-3005254b9ac5",
+      "slug": "a-kvm-host-that-installs-itself",
+      "kind": "article",
+      "area": "infrastructure",
+      "title": "A KVM host that installs itself",
+      "summary": "Bond, VLANs, a bridge for the guests, disks, packages. All in one file, so server number twenty looks exactly like server number one.",
+      "body": "Installing one virtualisation host by hand is fine. By the fifth one you've made two different mistakes on two of them, and you'll find out in six months.\n\nUbuntu Server can read the answers from a file instead. It's called autoinstall, and this is one I'd start from: two network cards bonded together, a management address, and a bridge for the guests to live on.\n\n```yaml\n#cloud-config\nautoinstall:\n  version: 1\n  identity:\n    hostname: kvm-01\n    username: ops\n    password: \"$6$...\"        # openssl passwd -6\n  ssh:\n    install-server: true\n    allow-pw: false\n    authorized-keys:\n      - ssh-ed25519 AAAA... you@laptop\n  storage:\n    layout:\n      name: lvm\n  network:\n    version: 2\n    ethernets:\n      eno1: {}\n      eno2: {}\n    bonds:\n      bond0:\n        interfaces: [eno1, eno2]\n        parameters:\n          mode: 802.3ad\n          lacp-rate: fast\n          mii-monitor-interval: 100\n          transmit-hash-policy: layer3+4\n    vlans:\n      bond0.10: {id: 10, link: bond0}\n      bond0.20: {id: 20, link: bond0}\n    bridges:\n      br-mgmt:\n        interfaces: [bond0.10]\n        addresses: [192.0.2.11/24]\n        routes:\n          - to: default\n            via: 192.0.2.1\n        nameservers:\n          addresses: [192.0.2.53]\n      br-vms:\n        interfaces: [bond0.20]\n        link-local: []\n  packages:\n    - qemu-system-x86\n    - libvirt-daemon-system\n    - virtinst\n  late-commands:\n    - curtin in-target -- usermod -aG libvirt ops\n```\n\n## The parts that bite\n\n**`mode: 802.3ad` needs the switch to agree.** That's LACP, and both ends have to be set up for it. If the switch isn't, you'll get a link that's up and a server you can't reach.\n\n**`mii-monitor-interval: 100`** checks the cables ten times a second. Leave it out and netplan turns the check off, so pulling a cable goes unnoticed.\n\n**`link-local: []` on the guest bridge** means the host has no address there. Guests can use that network, and none of them can reach the host through it.\n\n**Names like `eno1` are different on other hardware.** Boot one server, run `ip link`, and write down what it calls them.\n\n## Try the network part first\n\nNobody wants to find a typo by reinstalling a server. Put the `network:` part in a file and let netplan read it on your laptop:\n\n```bash\nmkdir -p try/etc/netplan\ncp network.yaml try/etc/netplan/00.yaml\nnetplan generate --root-dir try\nls try/run/systemd/network\n```\n\nIf a bridge points to something that doesn't exist, you find out here, in a second.\n\n## Then boot it\n\nServe the file over HTTP with an empty `meta-data` next to it, and add this to the installer's kernel line:\n\n```text\nautoinstall \"ds=nocloud-net;s=http://192.0.2.5/kvm-01/\"\n```\n\nKeep the quotes. In GRUB a bare semicolon ends the line, so without them the installer never hears about your file and politely asks you everything by hand.\n\nEverything after that (guest networks, storage pools, monitoring) I'd leave to Ansible. The installer only has to get the server to the point where Ansible can log in.",
+      "tags": [
+        "KVM",
+        "Ubuntu",
+        "Automation"
+      ],
+      "series": "",
+      "cover": "",
+      "status": "draft",
+      "published_at": null,
+      "updated_at": "2026-12-28T09:00:00.000Z"
+    },
+    {
+      "id": "2f8b92ee-55ba-585c-ac60-91d57bef3fa6",
+      "slug": "how-far-a-nanosecond-gets-you",
+      "kind": "cheatsheet",
+      "area": "low-latency",
+      "title": "How far a nanosecond gets you",
+      "summary": "The sums I keep looking up while learning about low latency. No benchmarks, just physics and division.",
+      "body": "Second page of my study notes on low latency. You can check all of this with a calculator, which is why I like it.\n\n## One nanosecond\n\n- Light travels 30 cm in air, and 20 cm in fibre.\n- A 4 GHz processor ticks four times.\n\nSo on a fast machine, the cable to the next rack costs more than a small calculation.\n\n## Distance\n\n| | in fibre | through air |\n| --- | --- | --- |\n| 1 km | 4.9 µs | 3.3 µs |\n| 100 km | 490 µs | 334 µs |\n| 1,000 km | 4.9 ms | 3.3 ms |\n\nOne way. Double it for an answer. No software fixes this, you can only move closer.\n\n## Getting a packet onto the wire\n\n| link | smallest packet | full-size packet |\n| --- | --- | --- |\n| 1 Gb/s | 672 ns | 12.3 µs |\n| 10 Gb/s | 67 ns | 1.2 µs |\n| 25 Gb/s | 27 ns | 492 ns |\n| 100 Gb/s | 6.7 ns | 123 ns |\n\nBits on the wire (packet, plus 20 bytes of gap and preamble) divided by speed.\n\nA normal switch waits for the whole packet before it sends it on, so you pay that once per switch. A cut-through switch starts sending while the rest is still arriving.\n\n## What I use it for\n\nChecking claims. If somebody says their thing answers in 50 µs and the other end is 20 km away, the light alone needs 196 µs for the round trip.",
+      "tags": [
+        "Latency",
+        "HFT",
+        "Networking"
+      ],
+      "series": "Learning low latency",
+      "cover": "",
+      "status": "draft",
+      "published_at": null,
+      "updated_at": "2026-12-28T09:00:00.000Z"
+    },
+    {
+      "id": "ef13830c-405f-53cc-ad24-274b9e979fdb",
+      "slug": "what-377-means-in-ntpq",
+      "kind": "note",
+      "area": "networking",
+      "title": "What 377 means in ntpq",
+      "summary": "It isn't a count, and it isn't a percentage. It's eight yes-or-no answers.",
+      "body": "`ntpq -p` has a column called `reach`, and on a healthy server it says 377. It never goes higher, and that looks odd until you know what it is.\n\nIt's the last eight attempts, one bit each, written in octal:\n\n| reach | in bits | what happened |\n| --- | --- | --- |\n| 377 | 11111111 | all of the last eight worked |\n| 376 | 11111110 | the newest one failed |\n| 357 | 11101111 | one failed, a while ago |\n| 17 | 00001111 | only four tries so far, all fine. It just started |\n| 0 | 00000000 | nothing has ever come back |\n\nNew answers come in from the right and push the old ones left. So 376 is worth a second look, and 357 is history.\n\n`chronyc sources` has the same column (`Reach`), and you read it the same way.\n\nAt 0, check that the port is open before you blame the clock. NTP is UDP 123:\n\n```bash\nnc -u -z -v <server> 123\n```\n\nUDP being UDP, \"succeeded\" only means nobody said no.",
+      "tags": [
+        "NTP",
+        "Linux"
+      ],
+      "series": "",
+      "cover": "",
+      "status": "draft",
+      "published_at": null,
+      "updated_at": "2026-12-28T09:00:00.000Z"
+    }
+  ],
+  "pages": [
+    {
+      "id": "8cd1488a-35e9-47c5-9dbb-54a60a49ee71",
+      "slug": "how-this-site-runs",
+      "title": "How this site runs",
+      "summary": "What's behind these pages, and why each piece is there.",
+      "body": "I look after production systems for a living, so it would be embarrassing if my own site fell over. Here's what's behind it, and why.\n\n## The pages are just files\n\nEvery page is built ahead of time and served by GitHub Pages as a plain file. There's no server to patch, nothing to hack into, and it doesn't cost anything.\n\nIf the database goes down, you won't notice. The pages are still files.\n\n## The words live in a database\n\nPosts, projects, skills and the home page are rows in a Postgres database at Supabase. I edit them in an admin page that only opens for my account.\n\nThe rules for who can read or change a row sit inside the database itself. So even if the admin page had a bug, a stranger still couldn't change anything. The tests try it, every time.\n\nWhen I press save, you see the new version straight away, and the files get rebuilt in the background.\n\n## Nothing goes out untested\n\nEvery change takes the same road in GitHub Actions:\n\n1. Does the code make sense? Types, lint, unit tests.\n2. Do the database rules hold? Tested as a visitor, as a signed-in stranger and as me.\n3. Does the site work? Opened in a real browser, on a desktop and on a phone.\n4. Update the database, build the pages, put them online.\n5. Look at the live site and check it's really the new version.\n\nIf any step fails, the version you're reading stays where it is.\n\n## Something is always watching\n\nUptimeRobot looks at the site and the database every five minutes and tells me when one of them stops answering.\n\n## The rack on the front page\n\nYour own browser draws it in 3D. When you unplug a server, its modules look for a new home the way Kubernetes would do it: whatever still has its own server stays, the rest goes to the emptiest one, and if there's no room left it stays dark until the power is back.\n\nEvery server starts with some of its bays free. That looks like waste until the day one of the others fails.\n\n## Who typed it\n\nA coding agent wrote most of the code. I told it what I wanted, checked what came out, and kept the pipeline strict so neither of us can break it by accident.",
+      "in_nav": false,
+      "status": "published",
+      "position": 0,
+      "updated_at": "2026-12-28T09:00:00.000Z"
+    },
+    {
+      "id": "69c88fb6-2354-571c-a88c-295851564615",
+      "slug": "privacy",
+      "title": "Privacy",
+      "summary": "What this site knows about you. It's a short page.",
+      "body": "No cookies, no ads, no trackers, no analytics company. The fonts come from this site too, so nobody else hears that you were here.\n\n## What gets counted\n\nEach page has a counter per day. It also notes which site sent you, if your browser says so (only the name, like Google or LinkedIn). If your browser asks not to be tracked, your visit isn't counted at all.\n\nTwo buttons count as well. \"This helped\" adds one to a number. Finishing a drill saves your time and how many commands you needed, so the next person can see how they did. Neither says it was you.\n\n## What you send me\n\n- **A message:** your name, email address and what you wrote. Only I can read it, and I use it to write back.\n- **A question:** the question, and a name if you gave one. If I answer it here, both are shown.\n- **Your module:** the name, message and colour you picked. Shown here once I've had a look.\n\nWant something removed? Send me a message and I'll delete it.\n\n## What stops spam\n\nWhen something is sent or counted, the database takes your IP address, mixes it with a random value that changes every day, and keeps only the scrambled result, for about a day. That's enough to notice somebody sending fifty messages, and useless for finding out who they are.\n\n## What stays in your browser\n\nWhat you type in the search box, day or night, the module you made, and which drills you've finished. It never leaves your device. Clear your browser data and it's gone.\n\n## Who else is involved\n\nGitHub hosts the pages and Supabase runs the database. Like every web host, they see the IP address that asks. Their rules: [GitHub](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement), [Supabase](https://supabase.com/privacy).",
+      "in_nav": false,
+      "status": "published",
+      "position": 1,
+      "updated_at": "2026-12-28T09:00:00.000Z"
+    }
+  ],
+  "drills": [
+    {
+      "id": "19f2fb99-505f-44b9-81b5-81dd7ef760cb",
+      "slug": "disk-full-of-nothing",
+      "title": "The disk is full of nothing",
+      "area": "infrastructure",
+      "difficulty": 1,
+      "summary": "The disk says 100% full. Add up every file on it and you get a third of that. Something is taking 26 GB and it has no name.",
+      "pager": "02:47. web-03: the disk is 100% full. Orders are failing with “No space left on device”.",
+      "script": {
+        "prompt": "root@web-03:~#",
+        "metric": "Orders failing",
+        "commands": [
+          {
+            "match": [
+              "df -h",
+              "df",
+              "df -h /",
+              "df -hT"
+            ],
+            "output": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/nvme0n1p1   40G   15G   25G  38% /\n/dev/nvme1n1    200G   61G  139G  31% /data",
+            "when": [
+              "fixed"
+            ]
+          },
+          {
+            "match": [
+              "df -h",
+              "df",
+              "df -h /",
+              "df -hT"
+            ],
+            "output": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/nvme0n1p1   40G   40G     0 100% /\n/dev/nvme1n1    200G   61G  139G  31% /data",
+            "sets": [
+              "full"
+            ],
+            "label": "How full is the disk?"
+          },
+          {
+            "match": [
+              "df -i",
+              "df -ih"
+            ],
+            "output": "Filesystem       Inodes  IUsed    IFree IUse% Mounted on\n/dev/nvme0n1p1  2621440 231877  2389563    9% /",
+            "aside": "Good thought. A disk can also run out of file entries, but this one has millions left. The bytes are really gone."
+          },
+          {
+            "match": [
+              "du -xh --max-depth=1 /",
+              "du -sh /*",
+              "du -h --max-depth=1 /",
+              "du -xhd1 /",
+              "du -xh -d1 /",
+              "du -sh /var",
+              "du -sh /var/*",
+              "ncdu",
+              "ncdu /",
+              "du *"
+            ],
+            "output": "212M    /boot\n14M     /etc\n1.9G    /home\n4.1G    /opt\n5.6G    /usr\n2.3G    /var\n15G     /",
+            "sets": [
+              "counted"
+            ],
+            "label": "Which folders are the biggest?",
+            "aside": "df says 40 GB is used. Every file added up comes to 15."
+          },
+          {
+            "match": [
+              "ls -lh /var/log/orders",
+              "ls -l /var/log/orders",
+              "ls /var/log/orders",
+              "ls -la /var/log/orders",
+              "ls -lah /var/log/orders",
+              "ls *"
+            ],
+            "output": "-rw-r--r-- 1 app app 0 Dec 28 00:00 orders.log",
+            "aside": "An empty log for a service that never stops talking. Odd."
+          },
+          {
+            "match": [
+              "systemctl status orders",
+              "service orders status",
+              "systemctl status"
+            ],
+            "output": "● orders.service - Order intake\n     Loaded: loaded (/etc/systemd/system/orders.service; enabled)\n     Active: active (running) since Tue 2026-11-03 09:12:44 UTC; 7 weeks ago\n   Main PID: 1187 (orders)\nDec 28 02:47:10 web-03 orders[1187]: write failed: No space left on device\nDec 28 02:47:10 web-03 orders[1187]: write failed: No space left on device",
+            "label": "Is the service running?"
+          },
+          {
+            "match": [
+              "journalctl -u orders",
+              "journalctl -u orders *",
+              "journalctl -xe"
+            ],
+            "output": "Dec 28 02:46:58 orders[1187]: accepted order 88120\nDec 28 02:47:02 orders[1187]: write failed: No space left on device\nDec 28 02:47:04 orders[1187]: write failed: No space left on device"
+          },
+          {
+            "match": [
+              "cat /etc/logrotate.d/orders",
+              "cat /etc/logrotate.d/*",
+              "cat /etc/logrotate.conf"
+            ],
+            "output": "/var/log/orders/*.log {\n    daily\n    rotate 0\n    missingok\n}",
+            "label": "What happens to its old logs?",
+            "offer_when": [
+              "counted"
+            ],
+            "aside": "Every night the old log is deleted. Nothing here tells the service about it."
+          },
+          {
+            "match": [
+              "lsof +L1",
+              "lsof +L1 /",
+              "lsof -nP +L1",
+              "find /proc/*/fd -ls",
+              "ls -l /proc/1187/fd"
+            ],
+            "output": "COMMAND  PID USER   FD   TYPE DEVICE    SIZE/OFF NLINK    NODE NAME\norders  1187  app    4w   REG  259,1 27917287424     0 1310747 /var/log/orders/orders.log.1 (deleted)",
+            "sets": [
+              "found"
+            ],
+            "label": "Are any deleted files still open?",
+            "offer_when": [
+              "counted"
+            ],
+            "aside": "There it is. 26 GB, deleted weeks ago, and still being written to."
+          },
+          {
+            "match": [
+              "lsof",
+              "lsof /",
+              "lsof -nP",
+              "lsof *"
+            ],
+            "output": "COMMAND  PID USER   FD   TYPE DEVICE    SIZE/OFF    NODE NAME\nsystemd    1 root  cwd    DIR  259,1        4096       2 /\norders  1187  app  cwd    DIR  259,1        4096  786433 /opt/orders\norders  1187  app    3u  IPv4  21844         0t0     TCP *:8080 (LISTEN)\norders  1187  app    4w   REG  259,1 27917287424 1310747 /var/log/orders/orders.log.1 (deleted)\nsshd     902 root    3u  IPv4  18211         0t0     TCP *:22 (LISTEN)",
+            "sets": [
+              "found"
+            ]
+          },
+          {
+            "match": [
+              "systemctl restart orders",
+              "service orders restart",
+              "systemctl reload-or-restart orders"
+            ],
+            "output": "",
+            "sets": [
+              "fixed"
+            ],
+            "label": "Restart the orders service",
+            "offer_when": [
+              "found"
+            ],
+            "aside": "The service let go of the file, the file finally died, and 26 GB came back."
+          },
+          {
+            "match": [
+              "truncate -s 0 /proc/1187/fd/4",
+              ": > /proc/1187/fd/4",
+              "> /proc/1187/fd/4",
+              "echo > /proc/1187/fd/4",
+              "cat /dev/null > /proc/1187/fd/4",
+              "echo \"\" > /proc/1187/fd/4"
+            ],
+            "output": "",
+            "sets": [
+              "fixed"
+            ],
+            "aside": "Emptied it through the back door, without a restart. Nobody lost an order. Lovely."
+          },
+          {
+            "match": [
+              "kill 1187",
+              "kill -9 1187",
+              "kill -HUP 1187",
+              "pkill orders",
+              "killall orders",
+              "pkill *"
+            ],
+            "output": "",
+            "sets": [
+              "fixed"
+            ],
+            "aside": "Rude, but systemd started it again and the space is back. A restart does the same thing more politely."
+          },
+          {
+            "match": [
+              "rm *",
+              "find * -delete"
+            ],
+            "output": "",
+            "aside": "You can delete more names. The space belongs to a file that doesn't have one any more."
+          },
+          {
+            "match": [
+              "logrotate *"
+            ],
+            "output": "",
+            "aside": "It rotated an empty file. The big one isn't in the folder any more."
+          },
+          {
+            "match": [
+              "ps aux",
+              "ps -ef",
+              "top",
+              "htop"
+            ],
+            "output": "USER   PID %CPU %MEM     TIME COMMAND\nroot     1  0.0  0.1     0:14 /sbin/init\nroot   902  0.0  0.1     0:02 sshd: /usr/sbin/sshd -D\napp   1187  3.1  2.4   211:09 /opt/orders/bin/orders"
+          },
+          {
+            "match": [
+              "free -h",
+              "free",
+              "uptime"
+            ],
+            "output": "Memory and load are both fine.",
+            "aside": "Not this time. Stick with the disk."
+          }
+        ],
+        "hints": [
+          "df tells you how full the disk is. du tells you which files fill it. Run both and compare.",
+          "They disagree by about 25 GB. A deleted file keeps its space for as long as some program has it open.",
+          "lsof +L1 lists files that are open but have no name left.",
+          "Make the program let go: systemctl restart orders"
+        ],
+        "solution": [
+          "df -h",
+          "du -xh --max-depth=1 /",
+          "lsof +L1",
+          "systemctl restart orders"
+        ]
+      },
+      "lesson": "## What happened\n\nEvery night, logrotate deleted the service's log. The service never noticed. It still had the file open, so it kept writing to it.\n\nOn Linux, deleting a file only removes its name. The data goes when nobody has the file open any more. This one had been open for seven weeks and had grown to 26 GB.\n\nThat's why the two commands disagreed. `df` asks the disk how much is used. `du` walks through the folders and adds up what it finds, and a file with no name can't be found.\n\n## The quick fix\n\nRestart the service, or empty the file through its open handle if you can't afford a restart:\n\n```bash\ntruncate -s 0 /proc/1187/fd/4\n```\n\n## So it doesn't happen again\n\nTell the service to open a new log after each rotation. Most have a signal for it:\n\n```text\n/var/log/orders/*.log {\n    daily\n    rotate 7\n    postrotate\n        systemctl kill -s HUP orders\n    endscript\n}\n```\n\nIf the program has no such signal, `copytruncate` copies the log and empties the original instead. It can lose a few lines in between, so it's the second choice.",
+      "visible": true,
+      "position": 0,
+      "updated_at": "2026-12-28T12:00:00.000Z"
+    },
+    {
+      "id": "43bc4571-2721-4691-8dc9-e43a10d97675",
+      "slug": "killed-mid-sentence",
+      "title": "Killed mid-sentence",
+      "area": "infrastructure",
+      "difficulty": 1,
+      "summary": "A service keeps restarting. Its log looks healthy and then just stops, halfway through a line.",
+      "pager": "11:20. checkout keeps restarting. One payment in three is failing.",
+      "script": {
+        "prompt": "you@laptop:~$",
+        "metric": "Payments failing",
+        "commands": [
+          {
+            "match": [
+              "kubectl get pods"
+            ],
+            "output": "NAME                        READY   STATUS    RESTARTS   AGE\ncart-6c9f7d5b8-2xkqp        1/1     Running   0          9d\ncheckout-59c8d7f4b-4wq8n    1/1     Running   0          40s\ncheckout-59c8d7f4b-b2k6m    1/1     Running   0          38s\ncheckout-59c8d7f4b-zz7lp    1/1     Running   0          35s",
+            "when": [
+              "fixed"
+            ]
+          },
+          {
+            "match": [
+              "kubectl get pods",
+              "kubectl get pods -o wide"
+            ],
+            "output": "NAME                        READY   STATUS             RESTARTS       AGE\ncart-6c9f7d5b8-2xkqp        1/1     Running            0              9d\ncheckout-7d4b9c6f5-8hj2l    0/1     CrashLoopBackOff   6 (48s ago)    9m\ncheckout-7d4b9c6f5-nq7wz    1/1     Running            5 (3m2s ago)   9m\ncheckout-7d4b9c6f5-tt4vd    0/1     OOMKilled          6 (12s ago)    9m",
+            "sets": [
+              "seen"
+            ],
+            "label": "How are the pods doing?"
+          },
+          {
+            "match": [
+              "kubectl logs checkout-7d4b9c6f5-8hj2l",
+              "kubectl logs *checkout*",
+              "kubectl logs deployments checkout*"
+            ],
+            "output": "11:19:31 checkout 5.2.0 starting\n11:19:31 connected to payments\n11:19:32 loading product images into memory: 11,000 of 48,000\n11:19:33 loading product images into memory: 23,000 of 48,0",
+            "label": "Read one pod's log",
+            "offer_when": [
+              "seen"
+            ],
+            "aside": "It stops halfway through a number. Programs that crash usually say something first. This one was killed."
+          },
+          {
+            "match": [
+              "kubectl describe pods checkout-7d4b9c6f5-8hj2l",
+              "kubectl describe pods *checkout*",
+              "kubectl describe pods"
+            ],
+            "output": "Name:           checkout-7d4b9c6f5-8hj2l\nContainers:\n  checkout:\n    Image:          shop/checkout:5.2.0\n    State:          Waiting\n      Reason:       CrashLoopBackOff\n    Last State:     Terminated\n      Reason:       OOMKilled\n      Exit Code:    137\n    Limits:\n      memory:  128Mi\nEvents:\n  Warning  BackOff  48s  kubelet  Back-off restarting failed container",
+            "sets": [
+              "oom"
+            ],
+            "label": "Ask Kubernetes why it died",
+            "offer_when": [
+              "seen"
+            ],
+            "aside": "OOMKilled: out of memory. It was allowed 128 MB and wanted more."
+          },
+          {
+            "match": [
+              "kubectl top pods"
+            ],
+            "output": "NAME                        CPU(cores)   MEMORY(bytes)\ncart-6c9f7d5b8-2xkqp        12m          61Mi\ncheckout-7d4b9c6f5-nq7wz    310m         127Mi"
+          },
+          {
+            "match": [
+              "kubectl rollout history deployments checkout"
+            ],
+            "output": "deployment.apps/checkout\nREVISION  CHANGE-CAUSE\n41        checkout 5.1.0\n42        checkout 5.2.0: keep product images in memory",
+            "sets": [
+              "found"
+            ],
+            "label": "What changed lately?",
+            "offer_when": [
+              "oom"
+            ],
+            "aside": "The pods are nine minutes old. So is this release."
+          },
+          {
+            "match": [
+              "kubectl rollout undo deployments checkout",
+              "kubectl rollout undo deployments checkout *"
+            ],
+            "output": "deployment.apps/checkout rolled back",
+            "sets": [
+              "fixed"
+            ],
+            "label": "Go back to the last version",
+            "offer_when": [
+              "found"
+            ],
+            "aside": "Payments first, explanations later."
+          },
+          {
+            "match": [
+              "kubectl set resources deployments checkout *",
+              "kubectl edit deployments checkout",
+              "kubectl patch deployments checkout *"
+            ],
+            "output": "deployment.apps/checkout resource requirements updated",
+            "sets": [
+              "fixed"
+            ],
+            "aside": "More memory works too, if you're sure how much is enough. With customers waiting, going back is the safer bet."
+          },
+          {
+            "match": [
+              "kubectl delete pods *"
+            ],
+            "output": "pod deleted",
+            "aside": "A fresh one started, loaded the same images and died the same way."
+          },
+          {
+            "match": [
+              "kubectl rollout restart *"
+            ],
+            "output": "deployment.apps/checkout restarted",
+            "aside": "Same version, same 128 MB, same ending."
+          },
+          {
+            "match": [
+              "kubectl scale *"
+            ],
+            "output": "deployment.apps/checkout scaled",
+            "aside": "Now more of them are dying."
+          },
+          {
+            "match": [
+              "kubectl get nodes"
+            ],
+            "output": "NAME     STATUS   ROLES    AGE    VERSION\nnode-1   Ready    <none>   210d   v1.35.2\nnode-2   Ready    <none>   210d   v1.35.2",
+            "aside": "The machines are fine. It's the limit on the pod, not the machine, that ran out."
+          },
+          {
+            "match": [
+              "kubectl get events"
+            ],
+            "output": "LAST SEEN   TYPE      REASON    OBJECT                         MESSAGE\n48s         Warning   BackOff   pod/checkout-7d4b9c6f5-8hj2l   Back-off restarting failed container"
+          },
+          {
+            "match": [
+              "kubectl get deployments"
+            ],
+            "output": "NAME       READY   UP-TO-DATE   AVAILABLE   AGE\ncart       1/1     1            1           210d\ncheckout   1/3     3            1           210d"
+          }
+        ],
+        "hints": [
+          "Start with kubectl get pods and look at the STATUS column.",
+          "kubectl describe pod shows how the last one died, under Last State.",
+          "It ran out of memory, and it's a new version. See what changed: kubectl rollout history deployment/checkout",
+          "Put the old version back: kubectl rollout undo deployment/checkout"
+        ],
+        "solution": [
+          "kubectl get pods",
+          "kubectl describe pod checkout-7d4b9c6f5-8hj2l",
+          "kubectl rollout history deployment/checkout",
+          "kubectl rollout undo deployment/checkout"
+        ]
+      },
+      "lesson": "## What happened\n\nVersion 5.2.0 started keeping every product image in memory. The pod was still only allowed 128 MB, so partway through loading, the Linux kernel killed it.\n\nThe kernel doesn't ask first, and the program gets no chance to write a last line. A log that stops mid-sentence is the first clue. The second is the exit code: `137` is 128 plus 9, and 9 is the signal for \"stop now, no discussion\".\n\n## Why undo first\n\nRaising the limit would also have worked, but you'd be guessing the number while customers wait. The old version was known to be good. Go back, then fix it with a clear head.\n\n## So it doesn't happen again\n\n- Watch how close each pod gets to its memory limit, and warn before it gets there.\n- Make the pipeline wait for `kubectl rollout status`. A release that never becomes healthy should undo itself.\n- Try new versions with real amounts of data. On a laptop with ten products, this one was fine.",
+      "visible": true,
+      "position": 1,
+      "updated_at": "2026-12-28T12:00:00.000Z"
+    },
+    {
+      "id": "2a5f8238-3b5c-4c1b-8bfa-ea8cadb48217",
+      "slug": "always-five-seconds",
+      "title": "Always exactly five seconds",
+      "area": "networking",
+      "difficulty": 2,
+      "summary": "Most requests are quick. Some are slower by five seconds, never four, never six. A delay that exact is always a timer.",
+      "pager": "16:05. Some calls to the payments service take exactly 5 seconds too long. The rest are fine.",
+      "script": {
+        "prompt": "root@node-7:~#",
+        "metric": "Slow requests",
+        "commands": [
+          {
+            "match": [
+              "curl -so /dev/null -w \"name %{time_namelookup}  total %{time_total}\\n\" http://payments",
+              "curl*"
+            ],
+            "output": "name 0.002  total 0.031",
+            "when": [
+              "fixed"
+            ],
+            "label": "Time a request"
+          },
+          {
+            "match": [
+              "curl -so /dev/null -w \"name %{time_namelookup}  total %{time_total}\\n\" http://payments",
+              "curl*"
+            ],
+            "output": "name 5.004  total 5.033",
+            "sets": [
+              "timed"
+            ],
+            "label": "Time a request",
+            "aside": "The request itself is quick. Five seconds went on finding out where to send it."
+          },
+          {
+            "match": [
+              "dig payments.shop.svc.cluster.local",
+              "dig *",
+              "nslookup *",
+              "host *"
+            ],
+            "output": ";; ANSWER SECTION:\npayments.shop.svc.cluster.local. 30 IN A 10.96.41.7\n;; Query time: 1 msec",
+            "label": "Look up the name by hand",
+            "offer_when": [
+              "timed"
+            ],
+            "aside": "One millisecond. But dig asks one question. Programs ask two at the same moment: the old kind of address and the new kind."
+          },
+          {
+            "match": [
+              "kubectl get pods -l k8s-app=kube-dns",
+              "kubectl get pods",
+              "kubectl get pods *"
+            ],
+            "output": "NAME                       READY   STATUS    RESTARTS   AGE\ncoredns-7c65d6cfc9-4mztk   1/1     Running   0          88d\ncoredns-7c65d6cfc9-xw2pf   1/1     Running   0          88d",
+            "label": "Is the DNS server healthy?",
+            "offer_when": [
+              "timed"
+            ]
+          },
+          {
+            "match": [
+              "kubectl logs *"
+            ],
+            "output": "[INFO] 10.244.7.19:41022 - 60131 \"A IN payments.shop.svc.cluster.local.\" NOERROR 0.00018s",
+            "aside": "It answered every question it was asked. One of them never arrived."
+          },
+          {
+            "match": [
+              "cat /etc/resolv.conf"
+            ],
+            "output": "search shop.svc.cluster.local svc.cluster.local cluster.local\nnameserver 10.96.0.10\noptions ndots:5",
+            "label": "How does it look up names?",
+            "offer_when": [
+              "timed"
+            ],
+            "aside": "No timeout is set, so it's the default. The default is 5 seconds.",
+            "sets": [
+              "default"
+            ]
+          },
+          {
+            "match": [
+              "conntrack -S",
+              "conntrack *",
+              "cat /proc/net/stat/nf_conntrack"
+            ],
+            "output": "cpu=0  found=214  invalid=1932  insert=0  insert_failed=8741  drop=8741  early_drop=0\ncpu=1  found=198  invalid=1875  insert=0  insert_failed=8602  drop=8602  early_drop=0",
+            "sets": [
+              "found"
+            ],
+            "label": "Is the kernel dropping packets?",
+            "offer_when": [
+              "default"
+            ],
+            "aside": "insert_failed is climbing. Two packets race to be written down in the same place, and the loser is thrown away."
+          },
+          {
+            "match": [
+              "tcpdump *",
+              "tcpdump"
+            ],
+            "output": "16:06:01.114 IP 10.244.7.19.41022 > 10.96.0.10.53: 60131+ A? payments.shop.svc.cluster.local.\n16:06:01.114 IP 10.244.7.19.41022 > 10.96.0.10.53: 60132+ AAAA? payments.shop.svc.cluster.local.\n16:06:01.115 IP 10.96.0.10.53 > 10.244.7.19.41022: 60131 1/0/0 A 10.96.41.7\n16:06:06.119 IP 10.244.7.19.41022 > 10.96.0.10.53: 60132+ AAAA? payments.shop.svc.cluster.local.",
+            "sets": [
+              "found"
+            ],
+            "aside": "Two questions in the same millisecond. One answer. Five seconds later it asks the second one again."
+          },
+          {
+            "match": [
+              "kubectl apply -f nodelocaldns.yaml",
+              "kubectl apply *"
+            ],
+            "output": "daemonset.apps/node-local-dns created",
+            "sets": [
+              "fixed"
+            ],
+            "label": "Put a DNS cache on every machine",
+            "offer_when": [
+              "found"
+            ],
+            "aside": "Lookups now stay on the machine and skip the table where the race happened."
+          },
+          {
+            "match": [
+              "echo \"options single-request-reopen\" >> /etc/resolv.conf",
+              "echo *single-request*"
+            ],
+            "output": "",
+            "sets": [
+              "fixed"
+            ],
+            "aside": "A good plaster: the two questions no longer leave together. It lasts until the pod restarts, so put it in the pod's dnsConfig."
+          },
+          {
+            "match": [
+              "kubectl rollout restart *",
+              "kubectl delete pods *",
+              "kubectl scale *",
+              "systemctl restart *"
+            ],
+            "output": "done",
+            "aside": "The DNS servers were never the problem. Still five seconds."
+          },
+          {
+            "match": [
+              "ping payments",
+              "ping *"
+            ],
+            "output": "64 bytes from 10.96.41.7: icmp_seq=1 ttl=64 time=0.21 ms",
+            "aside": "The network between them is fine."
+          },
+          {
+            "match": [
+              "ss -s",
+              "ss *",
+              "netstat *"
+            ],
+            "output": "Total: 214. Nothing unusual."
+          }
+        ],
+        "hints": [
+          "Find out which part of the request is slow. curl can time each step.",
+          "Finding the name takes 5 seconds. That's the default timeout when a DNS question gets no answer.",
+          "So a question is getting lost on the way. The kernel counts packets it had to drop: conntrack -S",
+          "Keep lookups on the same machine: kubectl apply -f nodelocaldns.yaml"
+        ],
+        "solution": [
+          "curl -so /dev/null -w \"name %{time_namelookup}  total %{time_total}\\n\" http://payments",
+          "cat /etc/resolv.conf",
+          "conntrack -S",
+          "kubectl apply -f nodelocaldns.yaml"
+        ]
+      },
+      "lesson": "## What happened\n\nWhen a program looks up a name, it usually asks two questions at the same moment: one for the IPv4 address and one for IPv6. In Kubernetes both go to a virtual address, so the kernel has to rewrite each packet and write down what it did.\n\nThe two packets came from the same port in the same microsecond. Both tried to write the same line in that table. One won. The other was dropped without a word. The program waited for an answer that was never coming, and after five seconds it asked again.\n\n## How to spot it\n\nThe number gives it away. Random slowness is load. Slowness that is always the same length is somebody's timeout. Five seconds is the default for DNS on Linux.\n\n## How to fix it\n\n**NodeLocal DNSCache** runs a small DNS cache on every machine. Pods ask it directly, the packets skip the table, and the race is gone. It also takes load off the main DNS servers.\n\nIf you can't roll that out today, `single-request-reopen` makes the two questions use different ports. Set it in the pod's `dnsConfig`. It doesn't work on Alpine images, whose C library ignores the option.",
+      "visible": true,
+      "position": 2,
+      "updated_at": "2026-12-28T12:00:00.000Z"
+    },
+    {
+      "id": "f1ecf873-fb43-4109-819a-ff8dfd9b2e84",
+      "slug": "midnight-certificate",
+      "title": "Everything stopped at midnight",
+      "area": "security",
+      "difficulty": 2,
+      "summary": "The shop worked all day. At 00:00 every browser started warning people away from it.",
+      "pager": "00:03. Nobody can open the shop. Browsers say “Your connection is not private”.",
+      "script": {
+        "prompt": "you@laptop:~$",
+        "metric": "Visitors turned away",
+        "commands": [
+          {
+            "match": [
+              "curl -I https://shop.example",
+              "curl*"
+            ],
+            "output": "HTTP/2 200",
+            "when": [
+              "fixed"
+            ],
+            "label": "Open the shop"
+          },
+          {
+            "match": [
+              "curl -I https://shop.example",
+              "curl*",
+              "wget*"
+            ],
+            "output": "curl: (60) SSL certificate problem: certificate has expired",
+            "sets": [
+              "seen"
+            ],
+            "label": "Open the shop"
+          },
+          {
+            "match": [
+              "echo | openssl s_client -connect shop.example:443 | openssl x509 -noout -dates",
+              "*openssl*",
+              "openssl*"
+            ],
+            "output": "notBefore=Sep 30 00:00:00 2026 GMT\nnotAfter=Dec 29 00:00:00 2026 GMT",
+            "label": "Read the certificate's dates",
+            "offer_when": [
+              "seen"
+            ],
+            "aside": "It ran out three minutes ago. Something was supposed to renew it weeks ago."
+          },
+          {
+            "match": [
+              "date"
+            ],
+            "output": "Tue Dec 29 00:04:11 UTC 2026"
+          },
+          {
+            "match": [
+              "kubectl get certificates"
+            ],
+            "output": "NAME       READY   SECRET     AGE\nshop-tls   False   shop-tls   412d",
+            "sets": [
+              "notready"
+            ],
+            "label": "Is it being renewed?",
+            "offer_when": [
+              "seen"
+            ]
+          },
+          {
+            "match": [
+              "kubectl describe certificates shop-tls",
+              "kubectl describe certificates"
+            ],
+            "output": "Status:\n  Not After:     2026-12-29T00:00:00Z\n  Renewal Time:  2026-11-29T00:00:00Z\nEvents:\n  Warning  Failed  30d (x31 over 30d)  cert-manager  The certificate request has failed to complete and will be retried",
+            "sets": [
+              "described"
+            ],
+            "label": "Why isn't it ready?",
+            "offer_when": [
+              "notready"
+            ],
+            "aside": "It has tried once a day for a month. Nobody was told."
+          },
+          {
+            "match": [
+              "kubectl describe challenges",
+              "kubectl describe challenges *",
+              "kubectl get challenges",
+              "kubectl logs *cert-manager*"
+            ],
+            "output": "Spec:\n  Type:      DNS-01\n  Dns Name:  shop.example\nStatus:\n  State:     pending\n  Reason:    Error presenting challenge: Cloudflare API Error: 9109: Invalid access token",
+            "sets": [
+              "found"
+            ],
+            "label": "What is it stuck on?",
+            "offer_when": [
+              "described"
+            ],
+            "aside": "To prove the domain is yours, it has to write a DNS record. The key it uses for that stopped working."
+          },
+          {
+            "match": [
+              "kubectl create secret generic dns-token --from-literal=token=$NEW_TOKEN --dry-run=client -o yaml | kubectl apply -f -",
+              "kubectl create secret*",
+              "kubectl edit secret*",
+              "kubectl patch secret*",
+              "kubectl apply *"
+            ],
+            "output": "secret/dns-token configured",
+            "sets": [
+              "token"
+            ],
+            "label": "Give it a new key",
+            "offer_when": [
+              "found"
+            ],
+            "aside": "It would try again by itself tonight. You'd probably like it sooner."
+          },
+          {
+            "match": [
+              "cmctl renew shop-tls",
+              "cmctl renew *",
+              "kubectl cert-manager renew *"
+            ],
+            "output": "Manually triggered issuance of Certificate default/shop-tls",
+            "when": [
+              "token"
+            ],
+            "sets": [
+              "fixed"
+            ],
+            "label": "Ask for a new certificate now",
+            "offer_when": [
+              "token"
+            ],
+            "aside": "Ninety seconds later the padlock is back."
+          },
+          {
+            "match": [
+              "cmctl renew shop-tls",
+              "cmctl renew *",
+              "kubectl cert-manager renew *"
+            ],
+            "output": "Manually triggered issuance of Certificate default/shop-tls",
+            "aside": "It tried again and failed the same way. Find out what it's stuck on."
+          },
+          {
+            "match": [
+              "kubectl delete certificates *",
+              "kubectl delete secret*"
+            ],
+            "output": "deleted",
+            "aside": "Now there's no certificate at all, and it still can't get a new one. Kubernetes put it back."
+          },
+          {
+            "match": [
+              "kubectl get pods",
+              "kubectl get pods *"
+            ],
+            "output": "NAME                          READY   STATUS    RESTARTS   AGE\nshop-5b7c9d8f6-lq2vk          1/1     Running   0          6d\ncert-manager-6f8b9c7d5-hr4zt  1/1     Running   0          31d",
+            "aside": "Everything is running. The shop is up, it's just that nobody trusts it."
+          },
+          {
+            "match": [
+              "kubectl rollout restart *",
+              "kubectl delete pods *"
+            ],
+            "output": "restarted",
+            "aside": "The same expired certificate, served by a brand new pod."
+          }
+        ],
+        "hints": [
+          "The browser's message is about the certificate. Look at its dates.",
+          "It should renew itself. Ask Kubernetes: kubectl get certificates, then describe the one that isn't ready.",
+          "Follow it one step further: kubectl describe challenges",
+          "Replace the key it uses for DNS, then run cmctl renew shop-tls"
+        ],
+        "solution": [
+          "curl -I https://shop.example",
+          "kubectl get certificates",
+          "kubectl describe certificate shop-tls",
+          "kubectl describe challenges",
+          "kubectl create secret generic dns-token --from-literal=token=$NEW_TOKEN --dry-run=client -o yaml | kubectl apply -f -",
+          "cmctl renew shop-tls"
+        ]
+      },
+      "lesson": "## What happened\n\nThe certificate was set to renew itself a month early. To get a new one, cert-manager proves it controls the domain by writing a DNS record, and for that it needs a key to the DNS provider. That key had been replaced, and the copy in the cluster hadn't.\n\nSo it failed politely, once a day, for thirty days. The renewal was automatic. Noticing that it had stopped wasn't.\n\n## So it doesn't happen again\n\n- **Watch the date, not the renewal.** Check the certificate from outside, the way a visitor sees it, and raise the alarm when it has less than two weeks left. It doesn't matter why it wasn't renewed.\n- Keep a list of what uses each key, so that replacing one doesn't break something quietly.\n\nThis matters more every year. Certificates used to last 398 days. The limit became 200 days in March 2026, goes to 100 in March 2027 and to 47 in March 2029. Nobody will be renewing those by hand.",
+      "visible": true,
+      "position": 3,
+      "updated_at": "2026-12-28T12:00:00.000Z"
+    },
+    {
+      "id": "db79b8e5-998d-43ed-80b2-7cc3016e488a",
+      "slug": "one-in-a-thousand",
+      "title": "One order in a thousand",
+      "area": "low-latency",
+      "difficulty": 3,
+      "summary": "The average is perfect. One order in a thousand is forty times slower, and those are the ones that lose money.",
+      "pager": "09:15, market open. Most orders leave in 9 microseconds. One in a thousand takes 400. The traders have noticed.",
+      "script": {
+        "prompt": "root@fast-01:~#",
+        "metric": "Slowest orders",
+        "commands": [
+          {
+            "match": [
+              "cyclictest -m -p95 -a3 -t1 -D5",
+              "cyclictest*"
+            ],
+            "output": "T: 0  C: 50000  Min: 2  Act: 3  Avg: 3  Max: 7",
+            "when": [
+              "fixed"
+            ],
+            "label": "Measure the delays on core 3"
+          },
+          {
+            "match": [
+              "cyclictest -m -p95 -a3 -t1 -D5",
+              "cyclictest*"
+            ],
+            "output": "T: 0  C: 50000  Min: 2  Act: 3  Avg: 4  Max: 412",
+            "label": "Measure the delays on core 3",
+            "offer_when": [
+              "core"
+            ],
+            "aside": "Usually 3 microseconds, sometimes 412. Something keeps borrowing the core."
+          },
+          {
+            "match": [
+              "taskset -cp 4211",
+              "taskset *",
+              "ps -eo pid,psr,comm",
+              "ps -eo *"
+            ],
+            "output": "pid 4211's current affinity list: 3",
+            "sets": [
+              "core"
+            ],
+            "label": "Which core does trading run on?",
+            "aside": "Core 3, and nowhere else. Good so far."
+          },
+          {
+            "match": [
+              "ps aux",
+              "ps -ef",
+              "top",
+              "htop",
+              "top *",
+              "pidof strategy",
+              "pgrep strategy"
+            ],
+            "output": "  PID USER   %CPU  COMMAND\n 4211 trade  99.9  strategy\n  811 root    0.3  irqbalance\n  902 root    0.0  sshd"
+          },
+          {
+            "match": [
+              "cat /proc/interrupts"
+            ],
+            "output": "            CPU0       CPU1       CPU2       CPU3\n 128:       1204          0          0   91827364   PCI-MSIX  eth0-rx-0\n 129:          0   88214093          0          0   PCI-MSIX  eth0-rx-1\n LOC:    8842133    8795441    1021877    8811902   Local timer interrupts",
+            "sets": [
+              "found"
+            ],
+            "label": "Who interrupts each core?",
+            "offer_when": [
+              "core"
+            ],
+            "aside": "Core 3 also answers the network card. 91 million times since the machine started."
+          },
+          {
+            "match": [
+              "cat /proc/irq/128/smp_affinity_list",
+              "cat /proc/irq/*"
+            ],
+            "output": "3"
+          },
+          {
+            "match": [
+              "systemctl status irqbalance",
+              "systemctl status *"
+            ],
+            "output": "● irqbalance.service - irqbalance daemon\n     Active: active (running) since Mon 2026-12-21 07:00:03 UTC; 1 week ago",
+            "sets": [
+              "balance"
+            ],
+            "label": "Is something moving interrupts around?",
+            "offer_when": [
+              "found"
+            ],
+            "aside": "irqbalance shares interrupts out fairly between cores. On this machine, fair is the last thing you want."
+          },
+          {
+            "match": [
+              "systemctl stop irqbalance",
+              "systemctl disable --now irqbalance",
+              "systemctl mask --now irqbalance",
+              "service irqbalance stop",
+              "pkill irqbalance",
+              "kill 811"
+            ],
+            "output": "",
+            "sets": [
+              "stopped"
+            ],
+            "label": "Stop irqbalance",
+            "offer_when": [
+              "balance"
+            ]
+          },
+          {
+            "match": [
+              "echo 1 > /proc/irq/128/smp_affinity_list",
+              "echo 0 > /proc/irq/128/smp_affinity_list",
+              "echo 2 > /proc/irq/128/smp_affinity",
+              "echo 0-1 > /proc/irq/128/smp_affinity_list",
+              "echo 0,1 > /proc/irq/128/smp_affinity_list"
+            ],
+            "output": "",
+            "when": [
+              "stopped"
+            ],
+            "sets": [
+              "fixed"
+            ],
+            "label": "Give the network card another core",
+            "offer_when": [
+              "found"
+            ],
+            "aside": "Core 3 has one job again."
+          },
+          {
+            "match": [
+              "echo 1 > /proc/irq/128/smp_affinity_list",
+              "echo 0 > /proc/irq/128/smp_affinity_list",
+              "echo 2 > /proc/irq/128/smp_affinity",
+              "echo 0-1 > /proc/irq/128/smp_affinity_list",
+              "echo 0,1 > /proc/irq/128/smp_affinity_list"
+            ],
+            "output": "",
+            "label": "Give the network card another core",
+            "offer_when": [
+              "found"
+            ],
+            "aside": "It worked for ten seconds. Then something put it back."
+          },
+          {
+            "match": [
+              "echo 3 > /proc/irq/128/smp_affinity_list",
+              "echo 8 > /proc/irq/128/smp_affinity"
+            ],
+            "output": "",
+            "aside": "That's where it already was."
+          },
+          {
+            "match": [
+              "cat /proc/cmdline"
+            ],
+            "output": "BOOT_IMAGE=/vmlinuz-6.12 root=/dev/nvme0n1p2 ro quiet",
+            "label": "How was the machine started?",
+            "offer_when": [
+              "found"
+            ],
+            "aside": "Nothing here keeps core 3 for trading alone. Worth changing at the next restart."
+          },
+          {
+            "match": [
+              "taskset -cp 2 4211",
+              "taskset -cp *4211"
+            ],
+            "output": "pid 4211's new affinity list: 2",
+            "aside": "You moved trading instead of the interrupts, during market hours. irqbalance will find it there too. Moved back."
+          },
+          {
+            "match": [
+              "ethtool -c eth0",
+              "ethtool *"
+            ],
+            "output": "rx-usecs: 0",
+            "aside": "The card already reports every packet at once. That's right for this job."
+          },
+          {
+            "match": [
+              "cat /sys/class/net/eth0/device/numa_node",
+              "numactl *",
+              "lscpu"
+            ],
+            "output": "0",
+            "aside": "The card and the trading core are on the same side of the machine. Good."
+          },
+          {
+            "match": [
+              "cpupower *",
+              "cat /sys/devices/system/cpu/*"
+            ],
+            "output": "performance",
+            "aside": "The cores already run at full speed all the time."
+          }
+        ],
+        "hints": [
+          "Averages hide this. Find out which core the trading process uses, then look for what else runs there.",
+          "cat /proc/interrupts shows how often each device interrupts each core.",
+          "The network card uses the same core. Something keeps putting it there: systemctl status irqbalance",
+          "Stop irqbalance, then: echo 1 > /proc/irq/128/smp_affinity_list"
+        ],
+        "solution": [
+          "taskset -cp 4211",
+          "cat /proc/interrupts",
+          "systemctl status irqbalance",
+          "systemctl stop irqbalance",
+          "echo 1 > /proc/irq/128/smp_affinity_list"
+        ]
+      },
+      "lesson": "## What happened\n\nThe trading process had core 3 to itself, or so it thought. The network card's interrupts had been sent to the same core. Every so often a burst of packets arrived, the core dropped what it was doing to deal with them, and whichever order was being worked on had to wait.\n\nMoving the interrupt by hand didn't last, because `irqbalance` exists to spread interrupts evenly. On a web server that's what you want. On a machine where one core must never be disturbed, it's working against you.\n\n## Why the average didn't show it\n\n999 orders at 9 microseconds and one at 400 average out to about 9.4. Nobody would look twice. In trading the slow one is often the one that mattered, because it was slow exactly when everything was busy. That's why people who care about speed talk about p99.9 and hardly ever about the average.\n\n## So it doesn't happen again\n\nKeep the core free from the moment the machine starts:\n\n```text\nisolcpus=managed_irq,domain,3 nohz_full=3 rcu_nocbs=3\n```\n\nThat keeps the scheduler, the clock tick and the kernel's own housekeeping off core 3. irqbalance reads the same setting and leaves isolated cores alone. Then measure the slowest orders all day, every day, because the next thing to land on that core will be something else.",
+      "visible": true,
+      "position": 4,
+      "updated_at": "2026-12-28T12:00:00.000Z"
+    },
+    {
+      "id": "667318b4-79d3-4222-8716-d7f70e0a73dd",
+      "slug": "seven-of-eight",
+      "title": "Seven out of eight",
+      "area": "ai",
+      "difficulty": 2,
+      "summary": "A training run on 24 GPUs has stopped. Every one of them says it's 100% busy, and none of them is getting anywhere.",
+      "pager": "04:30. The training run is stuck at step 81,920. Every GPU shows 100% and nothing moves.",
+      "script": {
+        "prompt": "root@gpu-02:~#",
+        "metric": "Work stuck",
+        "commands": [
+          {
+            "match": [
+              "kubectl get pods"
+            ],
+            "output": "NAME        READY   STATUS    RESTARTS   AGE   NODE\ntrainer-0   1/1     Running   0          6d    gpu-01\ntrainer-1   1/1     Running   0          2m    gpu-04\ntrainer-2   1/1     Running   0          6d    gpu-03",
+            "when": [
+              "fixed"
+            ]
+          },
+          {
+            "match": [
+              "kubectl get pods",
+              "kubectl get pods *"
+            ],
+            "output": "NAME        READY   STATUS    RESTARTS   AGE   NODE\ntrainer-0   1/1     Running   0          6d    gpu-01\ntrainer-1   1/1     Running   0          6d    gpu-02\ntrainer-2   1/1     Running   0          6d    gpu-03",
+            "label": "How are the pods?",
+            "aside": "Kubernetes sees three processes that are alive. It has no idea they're stuck."
+          },
+          {
+            "match": [
+              "kubectl logs trainer-1",
+              "kubectl logs *"
+            ],
+            "output": "04:18:07 step 81919  loss 1.8842  21,400 tokens/s\n04:18:09 step 81920\n04:28:09 rank 13: all_reduce has been waiting for 600 s",
+            "sets": [
+              "stuck"
+            ],
+            "label": "Read the trainer's log",
+            "aside": "GPU number 13 of 24 is waiting for the others. So is everyone else."
+          },
+          {
+            "match": [
+              "nvidia-smi"
+            ],
+            "output": "Unable to determine the device handle for GPU5: 0000:B1:00.0: GPU is lost.\nReboot the system to recover this GPU",
+            "sets": [
+              "lost"
+            ],
+            "label": "Look at the GPUs",
+            "offer_when": [
+              "stuck"
+            ],
+            "aside": "This machine has eight GPUs. One of them has left."
+          },
+          {
+            "match": [
+              "nvidia-smi -L"
+            ],
+            "output": "GPU 0: NVIDIA H100 80GB HBM3\nGPU 1: NVIDIA H100 80GB HBM3\nGPU 2: NVIDIA H100 80GB HBM3\nGPU 3: NVIDIA H100 80GB HBM3\nGPU 4: NVIDIA H100 80GB HBM3\nUnable to determine the device handle for gpu 0000:B1:00.0: GPU is lost.\nGPU 6: NVIDIA H100 80GB HBM3\nGPU 7: NVIDIA H100 80GB HBM3",
+            "sets": [
+              "lost"
+            ]
+          },
+          {
+            "match": [
+              "dmesg | grep -i xid",
+              "dmesg *",
+              "dmesg",
+              "journalctl -k *",
+              "journalctl -k"
+            ],
+            "output": "[518402.114201] NVRM: Xid (PCI:0000:b1:00): 79, GPU has fallen off the bus.",
+            "sets": [
+              "found"
+            ],
+            "label": "What did the kernel notice?",
+            "offer_when": [
+              "lost"
+            ],
+            "aside": "That's a real error message, and it means what it says. Xid 79 is nearly always hardware: power, heat, or the slot."
+          },
+          {
+            "match": [
+              "nvidia-smi --gpu-reset -i 5",
+              "nvidia-smi --gpu-reset*",
+              "nvidia-smi -r*"
+            ],
+            "output": "GPU 0000:B1:00.0 is lost. Unable to reset.",
+            "aside": "You can't reset something the machine can't see."
+          },
+          {
+            "match": [
+              "kubectl drain gpu-02 --ignore-daemonsets --delete-emptydir-data",
+              "kubectl drain gpu-02*"
+            ],
+            "output": "node/gpu-02 cordoned\nevicting pod default/trainer-1\nnode/gpu-02 drained",
+            "sets": [
+              "fixed"
+            ],
+            "label": "Move the work to a spare machine",
+            "offer_when": [
+              "found"
+            ],
+            "aside": "trainer-1 came up on gpu-04 and the run carried on from its last checkpoint, step 81,500."
+          },
+          {
+            "match": [
+              "kubectl cordon gpu-02"
+            ],
+            "output": "node/gpu-02 cordoned",
+            "sets": [
+              "cordoned"
+            ],
+            "aside": "Nothing new will land here. The stuck trainer still has to move."
+          },
+          {
+            "match": [
+              "kubectl delete pods trainer-1",
+              "kubectl delete pods *"
+            ],
+            "output": "pod \"trainer-1\" deleted",
+            "when": [
+              "cordoned"
+            ],
+            "sets": [
+              "fixed"
+            ],
+            "aside": "It came back on gpu-04 and the run carried on from its last checkpoint, step 81,500."
+          },
+          {
+            "match": [
+              "kubectl delete pods trainer-1",
+              "kubectl delete pods *",
+              "kubectl rollout restart *"
+            ],
+            "output": "pod \"trainer-1\" deleted",
+            "aside": "It came back on the same machine, asked for eight GPUs and found seven. Kubernetes needs to be told this machine is broken."
+          },
+          {
+            "match": [
+              "kubectl get nodes"
+            ],
+            "output": "NAME     STATUS   ROLES    AGE   VERSION\ngpu-01   Ready    <none>   90d   v1.35.2\ngpu-02   Ready    <none>   90d   v1.35.2\ngpu-03   Ready    <none>   90d   v1.35.2\ngpu-04   Ready    <none>   90d   v1.35.2",
+            "aside": "gpu-04 is a spare. And gpu-02 thinks it's perfectly healthy."
+          }
+        ],
+        "hints": [
+          "Kubernetes can't see this one. Read the trainer's log.",
+          "One GPU isn't answering, and the rest are waiting for it. Look at the cards on this machine: nvidia-smi",
+          "Ask the kernel what happened: dmesg | grep -i xid",
+          "Move the work off this machine: kubectl drain gpu-02 --ignore-daemonsets --delete-emptydir-data"
+        ],
+        "solution": [
+          "kubectl logs trainer-1",
+          "nvidia-smi",
+          "dmesg | grep -i xid",
+          "kubectl drain gpu-02 --ignore-daemonsets --delete-emptydir-data"
+        ]
+      },
+      "lesson": "## What happened\n\nWhen a model is trained on many GPUs, they all stop after every step to share what they learnt. That only works if everyone turns up. One card dropped off its machine, and the other 23 waited for it, politely, forever.\n\n## Why everything looked busy\n\nGPU utilisation of 100% means something was running on the card. Waiting in a loop counts. The number that would have caught this is tokens per second, which had gone to zero twelve minutes before the alert.\n\n## So it doesn't happen again\n\n- **Alert on progress**, not on how busy the cards look.\n- Watch for Xid errors on every machine. NVIDIA's DCGM exporter puts them next to your other metrics, and node-problem-detector can take a bad machine out of use by itself.\n- Keep a spare machine and save checkpoints often. Here that cost 420 steps instead of six days.\n- Send the machine for repair. A card that has fallen off the bus once tends to do it again.",
+      "visible": true,
+      "position": 5,
+      "updated_at": "2026-12-28T12:00:00.000Z"
+    },
+    {
+      "id": "6da8e99a-7f91-4e59-80aa-14f693108e10",
+      "slug": "small-packets-only",
+      "title": "Only the small packets arrive",
+      "area": "networking",
+      "difficulty": 2,
+      "summary": "Logging in works. Pages load. Uploading a file hangs forever. The network is up, as long as you don't send anything big.",
+      "pager": "13:40. Since last night's network change, logins work but file uploads hang.",
+      "script": {
+        "prompt": "root@app-11:~#",
+        "metric": "Uploads hanging",
+        "commands": [
+          {
+            "match": [
+              "curl -T report.pdf http://files/upload",
+              "curl -T*"
+            ],
+            "output": "201 Created",
+            "when": [
+              "fixed"
+            ],
+            "label": "Try an upload"
+          },
+          {
+            "match": [
+              "curl -T report.pdf http://files/upload",
+              "curl -T*",
+              "scp *",
+              "rsync *"
+            ],
+            "output": "  % Total    % Received % Xferd  Average Speed\n  0  8.1M    0     0    0     0      0      0  --:--:--  0:01:00",
+            "sets": [
+              "hang"
+            ],
+            "label": "Try an upload",
+            "aside": "It connected and then nothing. Not one byte of the file got through."
+          },
+          {
+            "match": [
+              "curl -I http://files",
+              "curl*"
+            ],
+            "output": "HTTP/1.1 200 OK",
+            "label": "Open the page",
+            "aside": "Quick as ever. Small things are fine."
+          },
+          {
+            "match": [
+              "ping -c 3 -M do -s 1472 files",
+              "ping*-s 1*",
+              "ping*-s 8*",
+              "ping*-s 9*"
+            ],
+            "output": "3 packets transmitted, 3 received, 0% packet loss",
+            "when": [
+              "fixed"
+            ]
+          },
+          {
+            "match": [
+              "ping -c 3 -M do -s 1472 files",
+              "ping*-s 147*",
+              "ping*-s 146*",
+              "ping*-s 145*",
+              "ping*-s 144*",
+              "ping*-s 143*",
+              "ping*-s 15*",
+              "ping*-s 8*",
+              "ping*-s 9*"
+            ],
+            "output": "3 packets transmitted, 0 received, 100% packet loss, time 2041ms",
+            "sets": [
+              "big"
+            ],
+            "label": "Send full-size packets",
+            "offer_when": [
+              "hang"
+            ],
+            "aside": "Every one of them disappeared, and nobody sent word back."
+          },
+          {
+            "match": [
+              "ping -c 3 -M do -s 1422 files",
+              "ping*-s 14*",
+              "ping*-s 1*"
+            ],
+            "output": "3 packets transmitted, 3 received, 0% packet loss, time 2004ms",
+            "sets": [
+              "fifty"
+            ],
+            "label": "Send ones that are 50 bytes smaller",
+            "offer_when": [
+              "big"
+            ],
+            "aside": "Those arrive. 50 bytes is exactly what VXLAN wraps around every packet."
+          },
+          {
+            "match": [
+              "ping -c 3 files",
+              "ping files",
+              "ping*"
+            ],
+            "output": "3 packets transmitted, 3 received, 0% packet loss, time 2003ms",
+            "label": "Can the two machines reach each other?"
+          },
+          {
+            "match": [
+              "ip link show eth0",
+              "ip link",
+              "ip a",
+              "ip addr",
+              "ifconfig*",
+              "ip link show"
+            ],
+            "output": "2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 state UP",
+            "label": "How big a packet may it send?",
+            "offer_when": [
+              "big"
+            ],
+            "aside": "1,500 bytes. Add 50 for the wrapping and it no longer fits through switches that also stop at 1,500."
+          },
+          {
+            "match": [
+              "tracepath files",
+              "tracepath *",
+              "traceroute *",
+              "mtr *"
+            ],
+            "output": " 1?: [LOCALHOST]   pmtu 1500\n 1:  no reply\n 2:  no reply",
+            "aside": "Something along the way drops big packets without saying so."
+          },
+          {
+            "match": [
+              "ssh leaf-01 \"conf t ; interface e1/1-48 ; mtu 9216\"",
+              "ssh *mtu 9*"
+            ],
+            "output": "",
+            "sets": [
+              "fixed"
+            ],
+            "label": "Let the switches carry bigger packets",
+            "offer_when": [
+              "fifty"
+            ],
+            "aside": "This is the proper fix. The change last night should have included it."
+          },
+          {
+            "match": [
+              "ip link set eth0 mtu 1450",
+              "ip link set dev eth0 mtu 14*",
+              "ip link set eth0 mtu 14*",
+              "ifconfig eth0 mtu 14*"
+            ],
+            "output": "",
+            "sets": [
+              "fixed"
+            ],
+            "aside": "Works at once, for this machine. Every other one still has the problem, so fix the switches next."
+          },
+          {
+            "match": [
+              "tcpdump *"
+            ],
+            "output": "13:42:10 IP app-11.51514 > files.80: seq 1:1449, length 1448\n13:42:10 IP app-11.51514 > files.80: seq 1:1449, length 1448\n13:42:11 IP app-11.51514 > files.80: seq 1:1449, length 1448",
+            "aside": "The same full-size piece, sent again and again. It never gets an answer."
+          },
+          {
+            "match": [
+              "systemctl restart *",
+              "reboot *"
+            ],
+            "output": "",
+            "aside": "Restarted. Still hangs. The machine isn't the problem, the road is."
+          }
+        ],
+        "hints": [
+          "Small things work and big things hang. Test that idea directly: ping can send packets of any size.",
+          "Send a full-size packet that isn't allowed to be split: ping -c 3 -M do -s 1472 files",
+          "Now try 50 bytes less: ping -c 3 -M do -s 1422 files",
+          "The wrapping doesn't fit. Make room on the switches: ssh leaf-01 \"conf t ; interface e1/1-48 ; mtu 9216\""
+        ],
+        "solution": [
+          "curl -T report.pdf http://files/upload",
+          "ping -c 3 -M do -s 1472 files",
+          "ping -c 3 -M do -s 1422 files",
+          "ssh leaf-01 \"conf t ; interface e1/1-48 ; mtu 9216\""
+        ]
+      },
+      "lesson": "## What happened\n\nLast night's change moved this traffic into a VXLAN tunnel. A tunnel wraps every packet in another one, which adds 50 bytes. The machines still sent packets of up to 1,500 bytes, the usual maximum. Wrapped, they were 1,550, and the switches underneath only carry 1,500.\n\nA login fits in a small packet, so logins worked. A file is sent in the biggest pieces allowed, and every one of those was dropped.\n\n## Why nobody was told\n\nA router that can't pass a packet on is supposed to say so, and the sender then uses smaller ones. Here the packets were dropped inside the tunnel, by switches that don't send such messages. Silence is what makes this one so confusing: everything looks up.\n\n## How to test for it\n\nSend a packet that isn't allowed to be split, and try sizes:\n\n```bash\nping -M do -s 1472 files   # 1,472 + 28 bytes of headers = 1,500\nping -M do -s 1422 files   # 50 less: fits inside VXLAN\n```\n\n## The proper fix\n\nLet the network underneath carry bigger packets. Data centre switches are usually set to 9,216. Making every server send smaller ones also works, but then you have to remember it for every server you ever add.",
+      "visible": true,
+      "position": 6,
+      "updated_at": "2026-12-28T12:00:00.000Z"
+    }
+  ],
+  "resources": [
+    {
+      "id": "12d9fdcd-aaee-5c30-ad1d-757d429b174b",
+      "kind": "docs",
+      "title": "PagerDuty Incident Response",
+      "by": "PagerDuty",
+      "url": "https://response.pagerduty.com/",
+      "note": "How to run an incident without shouting. It's PagerDuty's own training, free for everyone.",
+      "area": "observability",
+      "visible": true,
+      "position": 0
+    },
+    {
+      "id": "ac6978ea-7ea6-572d-a5b3-eb3d73003f70",
+      "kind": "book",
+      "title": "Understanding Software Dynamics",
+      "by": "Richard L. Sites",
+      "url": "https://learning.oreilly.com/library/view/understanding-software-dynamics/9780137589692/",
+      "note": "Why a program is slow some of the time. It's all about the slow 1%.",
+      "area": "low-latency",
+      "visible": true,
+      "position": 1
+    },
+    {
+      "id": "39dea3f2-bf7a-5098-ae28-beb578da78b1",
+      "kind": "docs",
+      "title": "DPDK Programmer's Guide",
+      "by": "DPDK project",
+      "url": "https://doc.dpdk.org/guides/prog_guide/",
+      "note": "Networking without the kernel. Heavy going, but it's the source.",
+      "area": "low-latency",
+      "visible": true,
+      "position": 2
+    },
+    {
+      "id": "c1fc5e5b-8d77-5752-ad8e-152f660953d9",
+      "kind": "video",
+      "title": "Achieving the Ultimate Performance with KVM",
+      "by": "Boyan Krosnov, SREcon20",
+      "url": "https://www.usenix.org/conference/srecon20americas/presentation/krosnov",
+      "note": "Virtual machines that are nearly as fast as the metal under them, one setting at a time.",
+      "area": "low-latency",
+      "visible": true,
+      "position": 3
+    },
+    {
+      "id": "943ca16f-055d-52f3-a177-382f85ed56d2",
+      "kind": "article",
+      "title": "Using the KVM API",
+      "by": "Josh Triplett, LWN",
+      "url": "https://lwn.net/Articles/658511/",
+      "note": "A tiny virtual machine in one C file. KVM feels a lot less like magic afterwards.",
+      "area": "infrastructure",
+      "visible": true,
+      "position": 4
+    },
+    {
+      "id": "26ad28d7-2a44-576e-aaea-627cb6f9a7ac",
+      "kind": "docs",
+      "title": "KVM API documentation",
+      "by": "Linux kernel",
+      "url": "https://docs.kernel.org/virt/kvm/api.html",
+      "note": "For when the article above leaves you with more questions.",
+      "area": "infrastructure",
+      "visible": true,
+      "position": 5
+    },
+    {
+      "id": "e065a4b1-fadc-53bb-af58-034d5550bf0f",
+      "kind": "video",
+      "title": "KVM and QEMU internals: the I/O subsystem",
+      "by": "",
+      "url": "https://www.youtube.com/watch?v=CMnDLHZzGGw",
+      "note": "What happens between a guest writing a file and the disk moving.",
+      "area": "infrastructure",
+      "visible": true,
+      "position": 6
+    },
+    {
+      "id": "209a2656-b23d-555a-af64-f1e9b9821920",
+      "kind": "video",
+      "title": "KVM Forum 2022",
+      "by": "",
+      "url": "https://www.youtube.com/playlist?list=PLbzoR-pLrL6qWL3v2KOcvwZ54-w0z5uXV",
+      "note": "All the talks in one playlist.",
+      "area": "infrastructure",
+      "visible": true,
+      "position": 7
+    },
+    {
+      "id": "7e70e1f2-5224-522a-a9b4-4d96244eccb3",
+      "kind": "video",
+      "title": "Virtual machine networking with libvirt and bridges",
+      "by": "",
+      "url": "https://www.youtube.com/watch?v=6435eNKpyYw",
+      "note": "",
+      "area": "networking",
+      "visible": true,
+      "position": 8
+    },
+    {
+      "id": "03d3b650-e040-5cf1-aba3-03f7ce67050e",
+      "kind": "book",
+      "title": "Operating Systems: Three Easy Pieces",
+      "by": "Remzi and Andrea Arpaci-Dusseau",
+      "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/",
+      "note": "Free to read online. Start here if Linux still feels like a black box.",
+      "area": "infrastructure",
+      "visible": true,
+      "position": 9
+    },
+    {
+      "id": "b33f528e-fbd3-5f5b-a569-a44a44e7a29f",
+      "kind": "course",
+      "title": "AI Infrastructure and Operations Fundamentals",
+      "by": "NVIDIA, on Coursera",
+      "url": "https://www.coursera.org/learn/ai-infrastructure-operations-fundamentals",
+      "note": "I took this one before the NVIDIA exam.",
+      "area": "ai",
+      "visible": true,
+      "position": 10
+    },
+    {
+      "id": "e447af67-eb6f-5ca1-ac07-5f7aa3e9486f",
+      "kind": "course",
+      "title": "5-Day AI Agents Intensive",
+      "by": "Google and Kaggle",
+      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/ai-agents-intensive-recap/",
+      "note": "I did the live one. It's a free guide now, so you can go at your own speed.",
+      "area": "ai",
+      "visible": true,
+      "position": 11
+    },
+    {
+      "id": "76297de2-4671-5ee2-a080-8573d6b72270",
+      "kind": "course",
+      "title": "Site Reliability Engineering: Measuring and Managing Reliability",
+      "by": "Google, on Coursera",
+      "url": "https://www.coursera.org/learn/site-reliability-engineering-slos",
+      "note": "How to agree on what \"up\" means before somebody asks.",
+      "area": "observability",
+      "visible": true,
+      "position": 12
+    },
+    {
+      "id": "d1d2fbc4-1e8e-5d2b-a967-cb347b23fd75",
+      "kind": "docs",
+      "title": "CIS Benchmarks",
+      "by": "Center for Internet Security",
+      "url": "https://www.cisecurity.org/cis-benchmarks",
+      "note": "Long PDFs. Worth it. Also worth writing a script for.",
+      "area": "security",
+      "visible": true,
+      "position": 13
+    }
+  ],
+  "questions": [
+    {
+      "id": "e3dad446-e89a-5c13-ad2b-f75ab80653b9",
+      "name": "",
+      "question": "Longhorn or a parallel file system like BeeGFS? When do I need which?",
+      "answer": "Look at who's reading.\n\n**One pod, its own data** (a database, Grafana, a registry) → Longhorn, or your cloud's normal disks. Each volume belongs to one pod, Longhorn keeps copies on other nodes, and you get snapshots. Simple to run.\n\n**Many machines reading the same big pile of files** (training data) → a parallel file system. The files are spread over several servers and everybody reads from all of them at once. Faster, and more work: it wants its own disks, and a fast network, RDMA if you can get it.\n\nYou can run both in one cluster. Nobody needs training speeds for a Grafana volume.",
+      "post_id": null,
+      "status": "published",
+      "created_at": "2026-12-28T09:00:00.000Z",
+      "answered_at": "2026-12-28T09:00:00.000Z"
+    },
+    {
+      "id": "f228908b-d89d-5595-a68d-16493590e9fe",
+      "name": "",
+      "question": "What is split DNS, and why would I want it?",
+      "answer": "One name, two answers, depending on where you ask from.\n\nInside the office, `app.example.com` is a private address. Outside, it's the public one (or nothing at all). People inside go straight there instead of leaving the building and coming back in, and the outside world never sees your internal names.\n\nYou build it with two views in BIND, or a private zone in Route 53.\n\nIt bites you on VPN. The laptop is \"inside\" now, but it's still asking the DNS server from the hotel. Ask both and compare:\n\n```bash\ndig @10.0.0.2 app.example.com +short   # the inside one\ndig @1.1.1.1  app.example.com +short   # everybody else\n```",
+      "post_id": null,
+      "status": "published",
+      "created_at": "2026-12-28T08:59:00.000Z",
+      "answered_at": "2026-12-28T08:59:00.000Z"
+    },
+    {
+      "id": "8297e54c-f6ff-5cb1-a5c0-f0ddc7919db9",
+      "name": "",
+      "question": "How does PATH work in Linux, and where do symlinks come in?",
+      "answer": "`PATH` is a list of folders. When you type `python3`, the shell walks through them from left to right and runs the first `python3` it finds. That's all it is.\n\n```bash\necho \"$PATH\" | tr ':' '\\n'   # the folders, in order\ntype -a python3              # all of them, first one wins\n```\n\nWhat it finds is often a symlink, a name that points at another file. `python3` points at `python3.12`, so an upgrade only has to move the pointer. To see where you really end up:\n\n```bash\nreadlink -f \"$(command -v python3)\"\n```\n\nInstalled a new version and the old one still runs? The shell remembers where it found things. `hash -r` makes it forget.",
+      "post_id": null,
+      "status": "published",
+      "created_at": "2026-12-28T08:58:00.000Z",
+      "answered_at": "2026-12-28T08:58:00.000Z"
+    },
+    {
+      "id": "50508ae5-2eeb-5f12-ae0a-7007a1bdf707",
+      "name": "",
+      "question": "How do I make my own commands?",
+      "answer": "Write a script, give it a short name, put it in a folder that's on your `PATH`.\n\n```bash\nmkdir -p ~/.local/bin\ncat > ~/.local/bin/ports <<'END'\n#!/usr/bin/env bash\n# what is listening on this machine?\nss -tlnp \"$@\"\nEND\nchmod +x ~/.local/bin/ports\nports\n```\n\nSays \"command not found\"? Then `~/.local/bin` isn't on your `PATH` yet. Add this to `~/.bashrc` and open a new terminal:\n\n```bash\nexport PATH=\"$HOME/.local/bin:$PATH\"\n```\n\nFor something really short, an alias is enough: `alias k=kubectl`. You'd be surprised how much typing that saves.",
+      "post_id": null,
+      "status": "published",
+      "created_at": "2026-12-28T08:57:00.000Z",
+      "answered_at": "2026-12-28T08:57:00.000Z"
+    },
+    {
+      "id": "93183152-76d6-5f3c-aa23-18e5d52e245a",
+      "name": "",
+      "question": "In-band or out-of-band management, what's the difference?",
+      "answer": "**In-band:** you manage the server over the same network it does its work on. SSH, mostly. Costs nothing.\n\n**Out-of-band:** you have a second way in that doesn't depend on the first. iDRAC on a Dell, a console server for the switches, on their own small network.\n\nYou find out which one you have when you push a bad network config and your SSH session freezes. With out-of-band you open the console, undo it, and nobody has to drive anywhere.\n\nOne thing people forget: check that the second way in still works *before* you need it.",
+      "post_id": null,
+      "status": "published",
+      "created_at": "2026-12-28T08:56:00.000Z",
+      "answered_at": "2026-12-28T08:56:00.000Z"
+    }
+  ],
+  "guests": []
+}

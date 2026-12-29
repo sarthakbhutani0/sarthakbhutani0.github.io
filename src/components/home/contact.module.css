@@ -1,0 +1,17 @@
+.columns { display: grid; gap: 48px 40px; align-items: start; }
+.columns[data-form] { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
+.links { max-width: 320px; border-bottom: 1px solid var(--line); }
+.links a { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 14px; border-top: 1px solid var(--line); font-weight: 600; overflow-wrap: anywhere; text-decoration: none; }
+.links svg { flex: none; color: var(--muted); transition: translate 0.2s; }
+.links a:hover svg { color: var(--ink); translate: 2px -2px; }
+.form { display: grid; gap: 20px; }
+.form > :global(.button) { justify-self: start; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.sent { display: flex; align-items: center; gap: 28px; min-height: 300px; font-size: 18px; }
+.sent p:first-child { margin-bottom: 6px; font: 700 34px/1.1 var(--display); letter-spacing: -0.03em; }
+
+@media (max-width: 860px) {
+  .columns[data-form] { grid-template-columns: minmax(0, 1fr); }
+  .columns[data-form] .links { order: 2; width: 100%; max-width: none; }
+  .pair { grid-template-columns: minmax(0, 1fr); }
+}

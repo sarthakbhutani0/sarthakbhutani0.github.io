@@ -1,0 +1,8 @@
+.columns { display: grid; gap: 48px 64px; align-items: start; }
+.columns[data-form] { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+.list { border-bottom: 1px solid var(--line); }
+.all { display: inline-flex; align-items: center; gap: 7px; margin-top: 22px; font-weight: 600; }
+
+@media (max-width: 980px) {
+  .columns[data-form] { grid-template-columns: minmax(0, 1fr); }
+}

@@ -1,0 +1,18 @@
+/* Posts as rows: a picture of its own, when, what, and where it leads. In a narrow place they're stacked and the picture stays away. */
+.rows { container-type: inline-size; border-bottom: 1px solid var(--line); }
+.meta { grid-column: 1; color: var(--muted); font-size: 15px; line-height: 1.5; }
+.meta b { margin-right: 12px; color: var(--ink); font-weight: 500; }
+.row > .picture { display: none; }
+.what { grid-column: 1; }
+.what p { max-width: 38em; margin-top: 5px; }
+
+/* The same two columns as the headings of the page. */
+@container (min-width: 900px) {
+  .row { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: 40px; padding-block: 26px 28px; }
+  .row > svg { grid-area: 1 / 2; justify-self: end; }
+  .row > .picture { display: block; grid-area: 1 / 1; align-self: start; justify-self: start; width: 128px; color: inherit; translate: none; }
+  .meta { grid-area: 1 / 1; align-self: start; padding: 1px 0 0 152px; }
+  .meta b { display: block; margin: 0; }
+  .what { grid-area: 1 / 2; padding-right: 64px; }
+  .what :is(h2, h3) { font-size: 22px; line-height: 1.25; letter-spacing: -0.02em; }
+}

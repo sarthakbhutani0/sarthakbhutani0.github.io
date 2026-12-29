@@ -1,0 +1,8 @@
+/* :where() counts for nothing, so whoever uses it can give it another size. */
+:where(.pattern) { display: block; width: 100%; height: auto; }
+.full rect { fill: var(--tint); }
+.half rect { fill: color-mix(in oklab, var(--tint) 46%, var(--card)); }
+.soft rect { fill: color-mix(in oklab, var(--tint) 15%, var(--card)); }
+.free rect { fill: none; stroke: color-mix(in oklab, var(--tint) 32%, var(--card)); stroke-width: 0.8; }
+.pattern circle { fill: color-mix(in oklab, var(--tint) 40%, var(--card)); }
+:is(.full, .half) circle { fill: #ffffff; }

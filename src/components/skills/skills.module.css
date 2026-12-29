@@ -1,0 +1,81 @@
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
+.search { position: relative; flex: 0 1 300px; }
+.search > svg { position: absolute; top: 14px; left: 14px; color: var(--muted); pointer-events: none; }
+.search input { width: 100%; min-height: 46px; padding: 9px 14px 9px 42px; border: 1px solid var(--edge); border-radius: 8px; background: var(--card); font-size: 16px; }
+.search input:hover { border-color: var(--accent); }
+.search input::placeholder { color: var(--muted); opacity: 1; }
+.levels { display: flex; flex-wrap: wrap; gap: 4px; }
+.levels button { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 6px 12px; border-radius: 8px; font-size: 15px; font-weight: 500; }
+.levels b { color: var(--muted); font-weight: 400; font-variant-numeric: tabular-nums; }
+.levels button:hover { background: var(--soft); }
+.levels button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+.levels button[aria-pressed="true"] b { color: inherit; opacity: 0.88; }
+
+/* How well I know it: a full light, half of one, only the ring, or the plate of a learner. In the
+   list it has the colour of its area. */
+.mark { flex: none; display: inline-grid; place-items: center; width: 10px; height: 10px; border: 1.5px solid currentColor; border-radius: 50%; }
+.area .mark:not([data-level="learning"]) { color: var(--tint); }
+.mark[data-level="work"] { background: currentColor; }
+.mark[data-level="built"] { background: linear-gradient(90deg, currentColor 50%, transparent 50%); }
+.mark[data-level="learning"] { width: 15px; height: 15px; border-width: 1px; border-radius: 3px; font: 700 10.5px/1 var(--text); }
+.mark[data-level="learning"]::before { content: "L"; }
+
+.count { margin-top: 20px; color: var(--muted); }
+.none { display: flex; align-items: center; gap: 20px; min-height: 200px; font-size: 18px; }
+
+.areas { margin-top: 36px; }
+.area { padding-block: 36px 40px; border-top: 1px solid var(--line); }
+.about { position: sticky; top: calc(var(--header) + 28px); align-self: start; max-width: 340px; }
+.about h3 { font-size: 24px; letter-spacing: -0.025em; }
+.about h3 a { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
+.about h3 svg { flex: none; transition: translate 0.2s; }
+.about h3 a:hover { color: var(--accent); }
+.about h3 a:hover svg { translate: 4px 0; }
+.about p { margin-top: 10px; color: var(--muted); font-size: 16px; line-height: 1.55; }
+.groups { columns: 2; column-gap: 40px; }
+.groups > div { break-inside: avoid; padding-bottom: 26px; }
+.groups :is(h3, h4) { font: 600 15px/1.35 var(--text); letter-spacing: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.chips > li { position: relative; scroll-margin-top: 45vh; }
+
+.chip { display: inline-flex; align-items: center; gap: 8px; min-height: 33px; padding: 4px 11px 5px 10px; border-radius: 6px; background: var(--soft); font-size: 14.5px; font-weight: 500; line-height: 1.25; text-align: left; }
+.chip:hover, .chip[aria-expanded="true"] { background: var(--wash); color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.chip:active { scale: 0.97; }
+
+/* What it says when it's pressed. Sits above its chip, or at the bottom of a small screen. */
+.speech { position: absolute; inset: auto; top: var(--y); left: var(--x); width: 350px; margin: 0; padding: 17px 44px 18px 34px; overflow: visible; border: 1px solid var(--edge); border-radius: 12px; background: var(--card); color: var(--ink); font-size: 15.5px; line-height: 1.5; box-shadow: 0 18px 44px -18px rgb(0 0 0 / 0.4); }
+.speech::after { content: ""; position: absolute; bottom: -7px; left: calc(var(--tip) - 6px); width: 12px; height: 12px; border: solid var(--edge); border-width: 0 1px 1px 0; background: var(--card); rotate: 45deg; }
+.speech[data-below]::after { top: -7px; bottom: auto; border-width: 1px 0 0 1px; }
+/* The latch of its module. */
+.speech::before { content: ""; position: absolute; inset: 14px auto 14px 14px; width: 7px; border-radius: 4px; background: var(--tint); }
+.speech p + p { margin-top: 4px; }
+.speech .name { font: 700 18px/1.2 var(--display); letter-spacing: -0.015em; }
+.speech .where { color: var(--muted); }
+.close { position: absolute; top: 6px; right: 6px; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 6px; color: var(--muted); }
+.close:hover { background: var(--soft); color: var(--ink); }
+.grow { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .speech { transform-origin: var(--tip) bottom; animation: say 0.18s cubic-bezier(0.3, 1.3, 0.5, 1); }
+  .speech[data-below] { transform-origin: var(--tip) top; }
+}
+@keyframes say { from { opacity: 0; scale: 0.94; } }
+
+@media (max-width: 1080px) {
+  .groups { columns: 1; }
+}
+@media (max-width: 860px) {
+  .search { flex: 1 1 100%; }
+  .levels { gap: 4px 2px; margin-left: -4px; }
+  .levels button { padding: 5px 10px; }
+  .areas { margin-top: 24px; }
+  .area { padding-block: 28px 32px; }
+  .about { position: static; max-width: none; }
+  .groups > div:last-child { padding-bottom: 0; }
+  .chip { min-height: 38px; font-size: 15px; }
+  /* A long list on a small screen opens on request, and by itself when someone tabs into it. */
+  .area:not([data-open]):has(.grow) .groups { max-height: 268px; overflow: hidden; mask-image: linear-gradient(#000 72%, transparent); }
+  .area:not([data-open]) .grow { display: flex; justify-self: start; }
+  .speech { position: fixed; inset: auto 12px 12px; width: auto; }
+  .speech::after { display: none; }
+}
